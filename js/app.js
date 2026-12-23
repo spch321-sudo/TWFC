@@ -106,7 +106,7 @@ window.spk=SP;SP.started=false;
 function rateN(){var r=S.set.rate;return r===.85||r===1.2?r:1;}
 function vox(){var v=S.set.vox;return VOX.some(function(x){return x[0]===v;})?v:VOX[0][0];}
 /* 本 App 導讀裡、共用引擎照顧不到的詞，先在這裡處理 */
-var PRE=[[/長江/g,'常江'],[/(堅定|平靜|誠懇|沉痛|次序|迫切)地(?=[說談讀把])/g,'$1的'],[/自養、自傳/g,'自養、自船'],[/站長/g,'站掌'],[/重開/g,'蟲開'],[/重劃/g,'蟲劃'],[/重逢/g,'蟲逢'],[/重申/g,'蟲申'],[/重印/g,'蟲印'],[/重返/g,'蟲返']];
+var PRE=[[/差傳/g,'拆船'],[/(^|[^誤落偏])差(?=會|聯會)/g,'$1拆'],[/([受奉出信苦被神])差(?!點|勁|別|異|距|不多)/g,'$1拆'],[/差(?=出去|到中國|來|下聖靈|了僕人|人出去|獨生|事(?!實))/g,'拆'],[/長江/g,'常江'],[/(堅定|平靜|誠懇|沉痛|次序|迫切)地(?=[說談讀把])/g,'$1的'],[/自養、自傳/g,'自養、自船'],[/站長/g,'站掌'],[/重開/g,'蟲開'],[/重劃/g,'蟲劃'],[/重逢/g,'蟲逢'],[/重申/g,'蟲申'],[/重印/g,'蟲印'],[/重返/g,'蟲返']];
 function prep(t,v){PRE.forEach(function(r){t=t.replace(r[0],r[1]);});try{return window.pron321Prep?window.pron321Prep(t,'tw',v):t;}catch(e){return t;}}
 function clearNow(){$$('.now').forEach(function(x){x.className='';});}
 function mark(){var g=SP.list[SP.i];if(!g)return;var el=g.els[SP.j];clearNow();if(!el)return;el.className='now';var pg=$('#ogo');if(pg&&document.activeElement!==pg){var pn=0;$$('#ob [id^=op]').some(function(x){if(!el.contains(x)&&x.compareDocumentPosition(el)&2)return true;if(!el.contains(x)||x===el.firstChild||pn===0)pn=+x.id.slice(2);return false;});if(pn>0)pg.value=pn;}var r=el.getBoundingClientRect();if(r.top<120||r.bottom>innerHeight-150)window.scrollTo({top:window.pageYOffset+r.top-innerHeight*.35,behavior:'smooth'});
