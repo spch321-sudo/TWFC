@@ -12,7 +12,7 @@ var PID={};Q.people.forEach(function(p){PID[p.id]=p;p.ch=[];});
 ORDER.forEach(function(id){(CH[id].w||[]).forEach(function(w){if(PID[w])PID[w].ch.push(id);});});
 function chName(c){return '第'+cn(c.n)+'章　'+c.t;}
 /* ---------- 紀錄 ---------- */
-var S={done:{},ans:{},wrong:{},notes:{},hl:{},card:{},last:'',set:{}};
+var S={done:{},ans:{},wrong:{},notes:{},hl:{},card:{},sp:{},last:'',set:{}};
 function fix(o){var k;for(k in S)if(!o[k])o[k]=S[k];return o;}
 try{var raw=localStorage.getItem(KEY);if(raw)S=fix(JSON.parse(raw));}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
@@ -55,7 +55,8 @@ function dayN(){var d=new Date();return Math.floor((d.getTime()-d.getTimezoneOff
 function vHome(){var n=nextCh(),p=Q.people[dayN()*7%Q.people.length],started=S.last||Object.keys(S.done).length,vs=CH[ORDER[dayN()*5%ORDER.length]];
  return '<div class="hero home"><img class="cover" src="cover.webp" width="1080" height="1080" alt="台灣貴格會《挹芬結果》封面：《清遠挹芬》與《果實永存》兩本書，旁邊有百合與葡萄"><div class="wrap"><h1><span class="nb">承接三百年的芬芳，</span><span class="nb">結出常存的果子</span></h1><p>兩本貴格會史書的互動導讀。每讀完一章，左邊開一朵花，右邊熟一顆葡萄。</p><div class="garden">'+Q.books.map(function(b){return '<a href="#'+b.id+'">'+art(b)+'<b>'+esc(b.t)+'</b><span>'+esc(b.sub)+'<br>'+doneN(b)+'／'+b.ch.length+' 章</span></a>';}).join('')+'</div></div>'+RIDGE+'</div>'
  +'<div class="wrap"><section class="b">'+(n?'<div class="next"><div><small>'+(started?'接著讀':'從這裡開始')+'　《'+esc(n.b.t)+'》</small><h2>'+esc(chName(n))+'</h2><p>'+esc(n.ask)+'</p></div><a class="btn" href="#'+n.b.id+'-'+n.n+'">'+(started?'繼續':'開始讀')+'</a></div>':'<div class="next"><div><h2>五十二章全部讀完了</h2><p>到「我的」製作完讀紀念卡，或邀請一位弟兄姊妹一起再走一遍。</p></div><a class="btn" href="#me">看紀念卡</a></div>')+'</section>'
- +'<section class="b"><h2>還可以這樣學</h2><div class="doors">'+[['time','大事年表','從 1624 年福克斯出生，走到台灣貴格會聯會成立'],['map','地圖','英格蘭、長江下游、台灣，看福音的腳蹤'],['people','人物','認識 '+Q.people.length+' 位擺上一生的人'],['practice','練習','測驗、排時序、認人物、詞卡複習'],['group','小組查考','每週進度、討論題和帶領提示，一鍵貼到群組']].map(function(x){return '<a href="#'+x[0]+'"><b>'+x[1]+'</b>'+x[2]+'</a>';}).join('')+'</div></section>'
+ +'<section class="b sph"><h2>'+esc(Q.spirit.h)+'</h2><p>不只認識先輩的故事，也在今天的生活中活出基督，成為得勝的人。</p><ul>'+Q.spirit.items.map(function(x,i){return '<li><a href="#spirit" data-act="spgo" data-i="'+i+'"><b>'+esc(x.n)+'</b><span>'+esc(x.t)+'</span></a></li>';}).join('')+'</ul><a class="btn" href="#spirit">讀貴格會精神</a></section>'
+ +'<section class="b"><h2>還可以這樣學</h2><div class="doors">'+[['spirit','貴格會精神','六個方面，把先輩的見證活在今天，附每日操練'],['time','大事年表','從 1624 年福克斯出生，走到台灣貴格會聯會成立'],['map','地圖','英格蘭、長江下游、台灣，看福音的腳蹤'],['people','人物','認識 '+Q.people.length+' 位擺上一生的人'],['practice','練習','測驗、排時序、認人物、詞卡複習'],['group','小組查考','每週進度、討論題和帶領提示，一鍵貼到群組']].map(function(x){return '<a href="#'+x[0]+'"><b>'+x[1]+'</b>'+x[2]+'</a>';}).join('')+'</div></section>'
  +'<section class="b"><div class="map"><div><h2>今天認識一位前輩</h2><div class="ppl">'+pBtn(p)+'</div><p style="margin-top:12px">'+esc(p.x)+'</p></div><div><h2>今天的經文</h2><blockquote class="verse">'+esc(vs.v[1])+'<cite>'+esc(vs.v[0])+'（和合本）</cite></blockquote></div></div></section></div>';}
 /* ---------- 書 ---------- */
 function vBook(b){var part='';return '<div class="hero"><div class="wrap" style="padding-bottom:78px"><nav class="seg" style="margin-bottom:16px">'+Q.books.map(function(x){return '<a href="#'+x.id+'"'+(x===b?' aria-current="true"':'')+' style="'+(x===b?'':'background:#ffffff1c;color:#fff')+'">'+esc(x.t)+'</a>';}).join('')+'</nav><div class="bookhead"><div><h1>'+esc(b.t)+'</h1><p style="margin-bottom:8px">'+esc(b.sub)+'　<span lang="en">'+esc(b.en)+'</span></p><p style="margin:0">'+esc(b.intro)+'</p><p style="margin:12px 0 0;font-size:.88rem">'+esc(b.by)+'</p><a class="btn gold" style="margin-top:16px;color:#2b1700" href="#'+b.id+'o'+(-OB[b.id].o)+'">從頭讀原書</a></div>'+art(b,true)+'</div></div>'+RIDGE+'</div><div class="wrap"><ul class="chs">'
@@ -77,7 +78,7 @@ function vCh(c){S.last=c.id;save();var i=ORDER.indexOf(c.id),pv=CH[ORDER[i-1]],n
  +'<section id="s2"><h2>年代與人物</h2>'+(c.d&&c.d.length?'<ul class="yrs" style="margin-bottom:20px">'+c.d.map(yrRow).join('')+'</ul>':'')+(c.w&&c.w.length?'<div class="who">'+c.w.map(function(w){return PID[w]?'<button data-act="person" data-id="'+w+'">'+esc(PID[w].n)+'</button>':'';}).join('')+'</div>':'')
  +(c.k||[]).map(function(k){return '<details class="term"><summary>'+esc(k[0])+'</summary><p>'+esc(k[1])+'</p></details>';}).join('')+'</section>'
  +'<section id="s3"><h2>測一測</h2>'+c.z.map(function(z,k){return qHtml(c.id+'-'+k);}).join('')+'<div class="row"><button class="btn line" data-act="requiz">清除作答，重做一次</button></div></section>'
- +'<section id="s4"><h2>活出來</h2><blockquote class="verse" style="margin-bottom:22px">'+esc(c.v[1])+'<cite>'+esc(c.v[0])+'（和合本）</cite></blockquote>'+noteBox(c.id+'-r','安靜想一想：'+c.r[0])+noteBox(c.id+'-g','小組一起談：'+c.r[1])
+ +'<section id="s4"><h2>活出來</h2><blockquote class="verse" style="margin-bottom:22px">'+esc(c.v[1])+'<cite>'+esc(c.v[0])+'（和合本）</cite></blockquote>'+(Q.sp[c.id]?'<div class="spc"><b>活出貴格會精神：'+esc(Q.spirit.items[Q.sp[c.id][0]].n)+'</b><p>'+esc(Q.sp[c.id][1])+'</p><a href="#spirit" data-act="spgo" data-i="'+Q.sp[c.id][0]+'">'+esc(Q.spirit.items[Q.sp[c.id][0]].t)+'</a></div>':'')+noteBox(c.id+'-r','安靜想一想：'+c.r[0])+noteBox(c.id+'-g','小組一起談：'+c.r[1])
  +'<div class="do"><h3>這週一小步</h3><p>'+esc(c.act)+'</p></div></section>'
  +'<div class="finish" id="fin">'+finHtml(c)+'</div>'
  +'<nav class="pn">'+(pv?'<a href="#'+pv.b.id+'-'+pv.n+'"><small>上一章</small><br>'+esc(pv.t)+'</a>':'<span></span>')+(nx?'<a href="#'+nx.b.id+'-'+nx.n+'" style="text-align:right"><small>下一章</small><br>'+esc(nx.t)+'</a>':'')+'</nav></article>';}
@@ -114,8 +115,8 @@ function nextOf(){var c=curCh(),x;if(c){x=CH[ORDER[ORDER.indexOf(c.id)+1]];retur
 /* 最後一段播放時，先備好下一章的文字和第一段聲音，換章才不會停頓 */
 function peek(){var n=autoOn()&&nextOf();if(!n)return;function f(h){var d=document.createElement('div');d.innerHTML=h.replace(/<img /g,'<i ');var l=segs(d);if(l[0])getAudio(l[0]).then(null,function(){});}if(n.c)f(gHtml(n.c));else loadO(n.o.b,n.o.sec.a,n.o.sec.z,function(){f(oTxt(n.o));},function(){});}
 function carryOn(){if(!SP.carry)return;SP.carry='';if(!SP.on)return;SP.list=segs(view);SP.i=SP.j=0;if(!IN_CLAUDE)media();go();}
-function finish(){var n=autoOn()&&nextOf();if(n){hush();clearNow();SP.list=[];SP.carry=n.h;BK=0;OSH='';$('#spkt').textContent='接著讀　'+n.t;try{history.replaceState(null,'','#'+n.h);}catch(e){location.hash=n.h;}render();if(n.c)carryOn();return;}
- spk(false);toast($('#ob')?'本章原文讀完了':'本章導讀讀完了');}
+function finish(){var n=autoOn()&&nextOf();if(n){hush();clearNow();SP.list=[];SP.carry=n.h;BKF=0;OSH='';$('#spkt').textContent='接著讀　'+n.t;try{history.replaceState(null,'','#'+n.h);}catch(e){location.hash=n.h;}render();if(n.c)carryOn();return;}
+ spk(false);toast($('#ob')?'本章原文讀完了':$('.spx')?'這一頁讀完了':'本章導讀讀完了');}
 function go(){if(!SP.on)return;if(!SP.list[SP.i]){finish();return;}setPause(false);if(!IN_CLAUDE&&Date.now()>=SP.down)cloud();else if(IN_CLAUDE&&CT)viaClaude();else native();}
 /* 真人語音 */
 function segText(g){return g.els.map(function(e){return e.textContent;}).join('');}
@@ -254,10 +255,18 @@ function drawP(){var e=$('#prac');if(!e)return;var T={quiz:'綜合測驗',wrong:
  else if(P.m==='who'){var p=P.l[P.i],o=shuffle([p].concat(shuffle(Q.people.filter(function(x){return x!==p&&x.b===p.b;})).slice(0,3))),re=new RegExp(p.n.split('·').concat([p.n]).filter(function(s){return s.length>1;}).join('|'),'g');e.innerHTML=head(T)+'<fieldset class="q" data-who="'+p.id+'"><legend style="font-weight:400">'+esc(p.x.replace(re,'○○'))+'</legend>'+o.map(function(x){return '<button type="button" class="opt" data-act="who" data-id="'+x.id+'">'+esc(x.n)+'</button>';}).join('')+'</fieldset>'+nb;}
  else if(P.m==='card'){var k=P.l[P.i];e.innerHTML=head(T)+'<button class="flip'+(P.back?' back':'')+'" data-act="flip">'+(P.back?'<span><b>'+esc(k[1][0])+'</b><br>'+esc(k[1][1])+'<br><small>《'+esc(k[2].b.t)+'》'+esc(chName(k[2]))+'</small></span>':esc(k[1][0])+'<small style="color:#d5c6ea;font-family:var(--sans);font-weight:400">先在心裡說出意思，再點一下翻面</small>')+'</button>'+(P.back?'<div class="row" style="margin-top:16px;justify-content:center"><button class="btn line" data-act="card" data-v="0">還不熟</button><button class="btn" data-act="card" data-v="1">記得</button></div>':'');}
  else {var s=P.o.slice().sort(function(a,b){return a.y-b.y;}),all=true;var li=P.o.map(function(v,i){var ok=v===s[i];if(!ok)all=false;return '<li class="'+(P.chk?(ok?'ok':'no'):'')+'"><span>'+(P.chk?'<b class="kai">'+esc(v.l)+'</b>　':'')+esc(v.t)+'</span>'+(P.chk?'':'<span class="mv"><button data-act="mv" data-i="'+i+'" data-d="-1" aria-label="往上移"'+(i?'':' disabled')+'>▲</button><button data-act="mv" data-i="'+i+'" data-d="1" aria-label="往下移"'+(i<4?'':' disabled')+'>▼</button></span>')+'</li>';}).join('');P.all=all;e.innerHTML=head(T)+'<p>最早的放最上面。</p><ol class="ord">'+li+'</ol>'+(P.chk?'<p>'+(all?'完全正確。':'正確順序：'+s.map(function(v){return v.l;}).join('、')+'。')+'</p><button class="btn" data-act="pnext">'+(P.i===P.l.length-1?'看結果':'下一組')+'</button>':'<button class="btn" data-act="chk">核對答案</button>');}}
+/* ---------- 貴格會精神 ---------- */
+var SPN=0;function spP(t){return '<div class="para"><p>'+sents(t,'sp'+(SPN++))+'</p></div>';}
+function dayK(d){d=d||new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function spToday(){var k=S.sp[dayK()]||[],n=0,i,d;for(i=0;i<7;i++){d=new Date();d.setDate(d.getDate()-i);if((S.sp[dayK(d)]||[]).length)n++;}
+ return '<ul class="spck">'+Q.spirit.ck.map(function(t,j){var on=k.indexOf(j)>=0;return '<li><button data-act="spck" data-i="'+j+'" aria-pressed="'+on+'"><i aria-hidden="true">'+(on?'✓':'')+'</i>'+esc(t)+'</button></li>';}).join('')+'</ul><p class="sm">'+(n?'最近七天，有 '+n+' 天做了回顧。':'今天就從一件事開始。')+'沒有做到的，不必自責，向主承認，明天再來。</p>';}
+function vSpirit(){var P0=Q.spirit;SPN=0;return '<div class="chtop"><div class="read"><h1>'+esc(P0.h)+'</h1><p class="lead">'+esc(P0.lead)+'</p></div>'+RIDGE+'</div><article class="read spx"><section><blockquote class="verse">'+esc(P0.v[1])+'<cite>'+esc(P0.v[0])+'（和合本）</cite></blockquote><div class="row" style="margin-top:20px"><button class="btn line" data-act="speak">朗讀這一頁</button><a class="btn line" href="#spirit" data-act="go" data-to="sp-day">今天的操練</a></div></section>'
+ +P0.parts.map(function(p){return '<section class="spart"><h2>'+esc(p.t)+'</h2><p>'+esc(p.d)+'</p></section>'+p.i.map(function(i){var x=P0.items[i],c=CH[x.w[1]+x.w[2]];return '<section class="spi" id="sp-'+i+'"><h3>'+esc(x.t)+'</h3><blockquote class="verse">'+esc(x.v[1])+'<cite>'+esc(x.v[0])+'（和合本）</cite></blockquote>'+x.p.map(spP).join('')+'<div class="spw"><b>先輩的見證</b>'+spP(x.w[0])+'<a href="#'+c.b.id+'-'+c.n+'">讀《'+esc(c.b.t)+'》'+esc(chName(c))+'</a></div><dl><dt>問問自己</dt><dd>'+esc(x.q)+'</dd><dt>今天這樣做</dt><dd>'+esc(x.a)+'</dd></dl><details class="term"><summary>還有哪些章節談到「'+esc(x.n)+'」</summary><ul class="splk">'+ORDER.filter(function(id){return Q.sp[id][0]===i;}).map(function(id){var k=CH[id];return '<li><a href="#'+k.b.id+'-'+k.n+'">《'+esc(k.b.t)+'》'+esc(chName(k))+'</a></li>';}).join('')+'</ul></details></section>';}).join('');}).join('')
+ +'<section class="spart"><h2>'+esc(P0.end[0])+'</h2>'+spP(P0.end[1])+'<blockquote class="verse">'+esc(P0.ev[1])+'<cite>'+esc(P0.ev[0])+'（和合本）</cite></blockquote></section><section id="sp-day"><h2>今天的操練</h2><p>睡前安靜一分鐘，回想今天。做到的，感謝主。</p><div id="spday">'+spToday()+'</div></section><section><h2>一起禱告</h2>'+spP(P0.pray)+'<p><a class="btn" href="#group" data-act="spgrp">小組查考六週</a></p><p class="sm">這一頁是為今天的會友整理的，不是原書內文。先輩的見證出自兩本書，點章名可以讀到導讀和原書出處。</p></section></article>';}
 /* ---------- 小組 ---------- */
 var G={p:0};
-function wkText(w,i){var t='【'+Q.plans[G.p].t+'】第 '+(i+1)+' 週　'+w[0]+'\n';w[1].forEach(function(id){var c=CH[id];t+='\n■《'+c.b.t+'》'+chName(c)+'（原書第 '+c.p[0]+'–'+c.p[1]+' 頁）\n先想：'+c.ask+'\n討論：'+c.r[1]+'\n';});var c0=CH[w[1][0]];t+='\n經文：'+c0.v[1]+'（'+c0.v[0]+'）\n這週一小步：'+c0.act;return t;}
-function vGroup(){var p=Q.plans[G.p];return '<div class="wrap"><section class="b"><h1>小組查考</h1><p style="margin:10px 0 14px">每次約 75 分鐘：開場 10 分、導讀 20 分、討論 30 分、禱告 15 分。</p>'+segB(G.p,Q.plans.map(function(x,i){return [i,x.t];}),'pl')+'<p>'+esc(p.d)+'</p>'+p.w.map(function(w,i){return '<details class="week"'+(i?'':' open')+'><summary>第 '+(i+1)+' 週　'+esc(w[0])+'</summary><div class="in"><ul style="padding-left:1.1em;margin:0 0 12px">'+w[1].map(function(id){var c=CH[id];return '<li><a href="#'+c.b.id+'-'+c.n+'">《'+esc(c.b.t)+'》'+esc(chName(c))+'</a><br>'+esc(c.r[1])+'</li>';}).join('')+'</ul><p><b>帶領提示　</b>'+esc(w[2])+'</p><button class="btn line" data-act="wk" data-i="'+i+'">複製本週通知</button></div></details>';}).join('')+'</section></div>';}
+function wkText(w,i){var t='【'+Q.plans[G.p].t+'】第 '+(i+1)+' 週　'+w[0]+'\n';w[1].forEach(function(id){var c=CH[id];t+='\n■《'+c.b.t+'》'+chName(c)+'（原書第 '+c.p[0]+'–'+c.p[1]+' 頁）\n先想：'+c.ask+'\n討論：'+c.r[1]+'\n';});var c0=CH[w[1][0]],sx=Q.plans[G.p].sp?Q.spirit.items[i]:null;t+='\n經文：'+(sx?sx.v[1]+'（'+sx.v[0]:c0.v[1]+'（'+c0.v[0])+'）\n這週一小步：'+(sx?sx.a:c0.act);return t;}
+function vGroup(){var p=Q.plans[G.p];return '<div class="wrap"><section class="b"><h1>小組查考</h1><p style="margin:10px 0 14px">每次約 75 分鐘：開場 10 分、導讀 20 分、討論 30 分、禱告 15 分。</p>'+segB(G.p,Q.plans.map(function(x,i){return [i,x.t];}),'pl')+'<p>'+esc(p.d)+'</p>'+p.w.map(function(w,i){return '<details class="week"'+(i?'':' open')+'><summary>第 '+(i+1)+' 週　'+esc(w[0])+'</summary><div class="in"><ul style="padding-left:1.1em;margin:0 0 12px">'+w[1].map(function(id){var c=CH[id];return '<li><a href="#'+c.b.id+'-'+c.n+'">《'+esc(c.b.t)+'》'+esc(chName(c))+'</a><br>'+esc(c.r[1])+'</li>';}).join('')+'</ul>'+(p.sp?'<p>'+esc(Q.spirit.items[i].v[1])+'（'+esc(Q.spirit.items[i].v[0])+'）</p><p><b>一起想　</b>'+esc(Q.spirit.items[i].q)+'</p>':'')+'<p><b>帶領提示　</b>'+esc(w[2])+'</p><button class="btn line" data-act="wk" data-i="'+i+'">複製本週通知</button></div></details>';}).join('')+'</section></div>';}
 /* ---------- 我的 ---------- */
 function vMe(){var tot=ORDER.length,dn=ORDER.filter(function(i){return S.done[i];}).length,an=Object.keys(S.ans),ok=an.filter(function(k){return S.ans[k]===0;}).length,notes=[],hs=[];
  ORDER.forEach(function(id){var c=CH[id];['r','g'].forEach(function(x){var t=S.notes[id+'-'+x];if(t&&t.trim())notes.push([c,c.r[x==='r'?0:1],t]);});c.g.forEach(function(g,k){if(S.hl[id+'-'+k])hs.push([c,g]);});});
@@ -293,23 +302,27 @@ function render(){var h=(location.hash||'#home').slice(1),m=h.match(/^([qg])-(\d
  else if(h==='practice'){view.innerHTML=vPrac();drawP();tab='practice';t='練習';}
  else if(h==='group'){view.innerHTML=vGroup();tab='group';t='小組查考';}
  else if(h==='me'){view.innerHTML=vMe();tab='me';t='我的學習';}
+ else if(h==='spirit'){view.innerHTML=vSpirit();t='貴格會精神';}
  else if(h==='help'){view.innerHTML=vHelp();t='使用說明';}
  else {h='home';view.innerHTML=vHome();}
  $$('#tabs a').forEach(function(a){if(a.getAttribute('data-t')===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
  if(window.parent===window)document.title=(t?t+'｜':'')+'挹芬結果';
- if(h!==cur){if(!mo||!/^[qg]o/.test(cur)||h.charAt(0)!==cur.charAt(0))window.scrollTo(0,0);if(YP[h]!=null&&/^[qg]o/.test(cur)){window.scrollTo(0,YP[h]);var yy=YP[h];setTimeout(function(){window.scrollTo(0,yy);},60);}delete YP[h];cur=h;}}
-var YP={},OSH='';
+ if(h!==cur){if(!mo||!/^[qg]o/.test(cur)||h.charAt(0)!==cur.charAt(0))window.scrollTo(0,0);if(YP[h]!=null&&/^[qg]o/.test(cur)){window.scrollTo(0,YP[h]);var yy=YP[h];setTimeout(function(){window.scrollTo(0,yy);},60);}delete YP[h];cur=h;}if(h==='spirit')spJump();}
+var YP={},OSH='',SPT=0;function spJump(){var e=SPT&&$('#sp-'+(SPT-1));SPT=0;if(e){var f=function(){window.scrollTo(0,window.pageYOffset+e.getBoundingClientRect().top-76);};f();setTimeout(f,80);}}
 var io;function spy(){if(io)io.disconnect();if(!window.IntersectionObserver)return;io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)$$('.steps button').forEach(function(b){b.className=b.getAttribute('data-to')===e.target.id?'on':'';});});},{rootMargin:'-30% 0px -62% 0px'});$$('article section').forEach(function(s){io.observe(s);});}
 window.addEventListener('hashchange',function(){if(SP.on&&(location.hash||'#home').slice(1)===cur)return;if(location.hash!=='#practice')P.m='';render();});
 /* ---------- 事件 ---------- */
 function curCh(){var m=location.hash.match(/^#([qg])-(\d+)$/);return m?CH[m[1]+m[2]]:null;}
 function keepY(){var y=window.pageYOffset;render();window.scrollTo(0,y);}
 var A={
+ spgo:function(e,el){SPT=+el.getAttribute('data-i')+1;if(location.hash==='#spirit')spJump();},
+ spck:function(e,el){var k=dayK(),l=S.sp[k]||(S.sp[k]=[]),i=+el.getAttribute('data-i'),p=l.indexOf(i);if(p<0)l.push(i);else l.splice(p,1);if(!l.length)delete S.sp[k];save();$('#spday').innerHTML=spToday();var b=$('#spday [data-i="'+i+'"]');if(b)b.focus();},
+ spgrp:function(){G.p=Q.plans.length-1;},
  omode:function(e,el){var y=topP();S.set.om=el.getAttribute('data-v');save();if(SP.on)spk(false);OR.p=y;var sh=OR.show,a=OR.p,z=OR.e;view.innerHTML=vOrig(OR.b,y,z);OR.show=sh;fillO();},
  oimg:function(e,el){OR.p=+el.getAttribute('data-p');openDlg('<h2 style="margin-bottom:12px">原書'+pLab(OR.p)+'</h2>'+crop(OR.b,OR.p)+'<p class="sm">點一下可以放大。</p>');imgs();},
  zoom:function(e,el){var w=el.parentNode,b=w.className.indexOf('big')<0;w.className='cropw'+(b?' big':'');if(b)w.scrollLeft=w.scrollWidth;},
  oretry:function(){$('#ob').innerHTML='<p>正在翻開原書…</p>';fillO();},osearch:oSearch,
- oback:function(e){if(BK){e.preventDefault();BK=0;history.back();}},
+ oback:function(e){if(BKF){e.preventDefault();BKF=0;history.back();}},
  close:function(e,el){closeDlg();},
  go:function(e,el){var t=$('#'+el.getAttribute('data-to'));if(t)t.scrollIntoView({behavior:'smooth'});},
  settings:settings,search:search,
@@ -334,12 +347,12 @@ var A={
  bk:function(){copy('YF1'+btoa(unescape(encodeURIComponent(JSON.stringify(S)))));},
  rs:function(){var v=$('#rs').value.trim();try{if(v.slice(0,3)!=='YF1')throw 0;var o=JSON.parse(decodeURIComponent(escape(atob(v.slice(3)))));if(typeof o!=='object'||!o)throw 0;S=fix(o);save();applySet();render();toast('已還原');}catch(e){toast('備份碼不完整，請重新複製整段（開頭是 YF1）');}},
  wipe:function(){openDlg('<h2>清除所有紀錄？</h2><p style="margin:12px 0">進度、作答、筆記和畫線都會刪掉，無法復原。建議先複製備份碼。</p><button class="btn" data-act="wipe2" style="background:#a5243d">清除</button>');},
- wipe2:function(){var set=S.set;S={done:{},ans:{},wrong:{},notes:{},hl:{},card:{},last:'',set:set};save();closeDlg();render();toast('已清除');}
+ wipe2:function(){var set=S.set;S={done:{},ans:{},wrong:{},notes:{},hl:{},card:{},sp:{},last:'',set:set};save();closeDlg();render();toast('已清除');}
 };
-var BK=0;
+var BKF=0;
 function topP(){var r=OR.p;$$('[id^=op]').some(function(x){if(x.getBoundingClientRect().top>innerHeight*.5)return true;r=+x.id.slice(2);return false;});return r;}
 document.addEventListener('change',function(e){if(e.target.id==='ogo'){var v=Math.round(+e.target.value),m=OB[OR.b].n-OB[OR.b].o-1;if(!v||v<1||v>m){toast('請輸入 1 到 '+m+' 之間的頁碼');return;}var to='#'+OR.b+'o'+v;if(location.hash===to)toP(v);else location.hash=to;}});
-document.addEventListener('click',function(e){var sa=e.target.closest&&e.target.closest('a[href*="o"]'),sm=sa&&sa.getAttribute('href').match(/^#([qg]o-?\d+(-\d+)?)$/);if(sm){var fr=(location.hash||'#home').slice(1);if(!/^[qg]o/.test(fr)){YP[fr]=window.pageYOffset;BK=1;}else BK=0;OSH=sa.className==='src'?sm[1]:'';}var el=e.target.closest?e.target.closest('[data-act]'):null;if(el){var f=A[el.getAttribute('data-act')];if(f)f(e,el);return;}var p=e.target.closest&&e.target.closest('[data-hl]');if(p)hl(p);});
+document.addEventListener('click',function(e){var sa=e.target.closest&&e.target.closest('a[href*="o"]'),sm=sa&&sa.getAttribute('href').match(/^#([qg]o-?\d+(-\d+)?)$/);if(sm){var fr=(location.hash||'#home').slice(1);if(!/^[qg]o/.test(fr)){YP[fr]=window.pageYOffset;BKF=1;}else BKF=0;OSH=sa.className==='src'?sm[1]:'';}var el=e.target.closest?e.target.closest('[data-act]'):null;if(el){var f=A[el.getAttribute('data-act')];if(f)f(e,el);return;}var p=e.target.closest&&e.target.closest('[data-hl]');if(p)hl(p);});
 function hl(p){var id=p.getAttribute('data-hl');if(S.hl[id])delete S.hl[id];else S.hl[id]=1;save();p.className=S.hl[id]?'hl':'';p.setAttribute('aria-pressed',!!S.hl[id]);}
 document.addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')return;var t=e.target;if(t.getAttribute&&t.getAttribute('data-hl')){e.preventDefault();hl(t);}else if(t.getAttribute&&t.getAttribute('data-act')==='pin'&&t.tagName!=='BUTTON'){e.preventDefault();A.pin(e,t);}});
 document.addEventListener('input',function(e){var t=e.target,n=t.getAttribute('data-note');if(n){S.notes[n]=t.value;save();}else if(t.id==='pq'){EX.pq=t.value;$('#ppl').innerHTML=pList();}else if(t.id==='sq')$('#sr').innerHTML=doSearch(t.value);else if(t.id==='nm'){S.set.name=t.value;save();}});
