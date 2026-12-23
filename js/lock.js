@@ -1,1 +1,2 @@
-window.YFLOCK={"salt": "bTsuN1U0Q0ggLGdAbATFKw==", "iv": "cVJWN51IWYddJzcz", "it": 400000, "key": "FEU9vKlgbBTHAAe07k7w2vMZ89hql40bad/N65jLB7Tdzc9BIb9laCJuhTAw9tnz"};
+window.YFVER="1.4.0";
+window.YFLOCK={"salt": "f1wyRQOUOU7jJUwYuLQugA==", "iv": "/2Qx158jMBZVbt37", "it": 400000, "key": "U1l/MsHOCHs4RdAKBO0i8VB82JTQAnJYXJurkrLnmVtuIkq9Tnrl3NHrq+h9sDvn"};
