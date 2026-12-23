@@ -68,11 +68,12 @@ function qHtml(qid,rnd){var k=qid.split('-'),z=CH[k[0]].z[+k[1]],o=shuffle([0,1,
  return '<fieldset class="q" data-q="'+qid+'"><legend>'+esc(z[0])+'</legend>'+o.map(function(i){var c='opt';if(was!=null){if(i===0)c+=was===0?' ok':' ok shown';else if(i===was)c+=' no';}return '<button type="button" class="'+c+'" data-act="ans" data-i="'+i+'"'+(was!=null?' disabled':'')+'>'+esc(z[1][i])+'</button>';}).join('')+'<div class="x" aria-live="polite">'+(was!=null?expl(z,CH[k[0]].b.id):'')+'</div></fieldset>';}
 function expl(z,b){return '<p class="exp">'+esc(z[2])+'</p>'+(z[3]?srcLine(b,z[3]):'');}
 function noteBox(id,label){return '<div class="fld"><label class="f" for="n-'+id+'">'+esc(label)+'</label><textarea id="n-'+id+'" data-note="'+id+'" placeholder="寫下來，只存在你這台裝置">'+esc(S.notes[id]||'')+'</textarea></div>';}
+function gHtml(c){var b=c.b;return c.g.map(function(g,k){var id=c.id+'-'+k;return '<div class="para"><h3>'+esc(g[0])+'</h3><p tabindex="0" role="button" aria-pressed="'+!!S.hl[id]+'" data-hl="'+id+'"'+(S.hl[id]?' class="hl"':'')+'>'+sents(g[1],k)+'</p>'+srcLine(b.id,g[2])+'</div>';}).join('');}
 function vCh(c){S.last=c.id;save();var i=ORDER.indexOf(c.id),pv=CH[ORDER[i-1]],nx=CH[ORDER[i+1]],b=c.b;
  return '<div class="chtop"><div class="read"><a href="#'+b.id+'">《'+esc(b.t)+'》</a><h1 style="margin-top:6px">'+esc(chName(c))+'</h1><small>'+(c.y?esc(c.y)+'　':'')+'對應原書第 '+c.p[0]+'–'+c.p[1]+' 頁</small><p class="lead">'+esc(c.lead)+'</p><a class="btn gold" style="color:#2b1700;margin-top:14px" href="#'+b.id+'o'+c.p[0]+'">讀本章原書全文</a></div>'+RIDGE+'</div>'
  +'<nav class="steps" aria-label="本章內容"><div class="read">'+[['s1','導讀'],['s2','年代人物'],['s3','測一測'],['s4','活出來']].map(function(s,k){return '<button data-act="go" data-to="'+s[0]+'"'+(k?'':' class="on"')+'>'+s[1]+'</button>';}).join('')+'</div></nav>'
  +'<article class="read"><section id="s1"><p class="ask">'+esc(c.ask)+'</p><div class="row" style="margin:16px 0 22px"><button class="btn line" data-act="speak">朗讀本章</button><small>點一下段落可以畫線</small></div>'
- +c.g.map(function(g,k){var id=c.id+'-'+k;return '<div class="para"><h3>'+esc(g[0])+'</h3><p tabindex="0" role="button" aria-pressed="'+!!S.hl[id]+'" data-hl="'+id+'"'+(S.hl[id]?' class="hl"':'')+'>'+sents(g[1],k)+'</p>'+srcLine(b.id,g[2])+'</div>';}).join('')+'</section>'
+ +gHtml(c)+'</section>'
  +'<section id="s2"><h2>年代與人物</h2>'+(c.d&&c.d.length?'<ul class="yrs" style="margin-bottom:20px">'+c.d.map(yrRow).join('')+'</ul>':'')+(c.w&&c.w.length?'<div class="who">'+c.w.map(function(w){return PID[w]?'<button data-act="person" data-id="'+w+'">'+esc(PID[w].n)+'</button>':'';}).join('')+'</div>':'')
  +(c.k||[]).map(function(k){return '<details class="term"><summary>'+esc(k[0])+'</summary><p>'+esc(k[1])+'</p></details>';}).join('')+'</section>'
  +'<section id="s3"><h2>測一測</h2>'+c.z.map(function(z,k){return qHtml(c.id+'-'+k);}).join('')+'<div class="row"><button class="btn line" data-act="requiz">清除作答，重做一次</button></div></section>'
@@ -99,14 +100,22 @@ function vox(){var v=S.set.vox;return VOX.some(function(x){return x[0]===v;})?v:
 var PRE=[[/長江/g,'常江'],[/(堅定|平靜|誠懇|沉痛|次序|迫切)地(?=[說談讀把])/g,'$1的'],[/自養、自傳/g,'自養、自船'],[/站長/g,'站掌'],[/重開/g,'蟲開'],[/重劃/g,'蟲劃'],[/重逢/g,'蟲逢'],[/重申/g,'蟲申'],[/重印/g,'蟲印'],[/重返/g,'蟲返']];
 function prep(t,v){PRE.forEach(function(r){t=t.replace(r[0],r[1]);});try{return window.pron321Prep?window.pron321Prep(t,'tw',v):t;}catch(e){return t;}}
 function clearNow(){$$('.now').forEach(function(x){x.className='';});}
-function mark(){var g=SP.list[SP.i];if(!g)return;var el=g.els[SP.j];clearNow();if(!el)return;el.className='now';var r=el.getBoundingClientRect();if(r.top<120||r.bottom>innerHeight-150)window.scrollTo({top:window.pageYOffset+r.top-innerHeight*.35,behavior:'smooth'});
+function mark(){var g=SP.list[SP.i];if(!g)return;var el=g.els[SP.j];clearNow();if(!el)return;el.className='now';var pg=$('#ogo');if(pg&&document.activeElement!==pg){var pn=0;$$('#ob [id^=op]').some(function(x){if(!el.contains(x)&&x.compareDocumentPosition(el)&2)return true;if(!el.contains(x)||x===el.firstChild||pn===0)pn=+x.id.slice(2);return false;});if(pn>0)pg.value=pn;}var r=el.getBoundingClientRect();if(r.top<120||r.bottom>innerHeight-150)window.scrollTo({top:window.pageYOffset+r.top-innerHeight*.35,behavior:'smooth'});
  $('#spkt').textContent=(SP.eng==='cloud'?'真人語音':'朗讀中')+'　第 '+(SP.i+1)+'／'+SP.list.length+' 段';}
 function setPause(p){SP.paused=p;$('[data-act=sp-pause]').textContent=p?'▶ 繼續':'❚❚ 暫停';}
 function hush(){SP.tok++;if(AU){AU.onended=AU.ontimeupdate=AU.onerror=null;AU.pause();}if(syn)syn.cancel();}
-function spk(on){var was=SP.eng;hush();clearNow();if(!on){SP.on=SP.started=false;SP.eng='';if(was==='claude'&&CT)CT.stop().then(null,function(){});$('#spk').hidden=true;return;}
- SP.list=[];$$('.para').forEach(function(p){var g=null,n=0;$$('[data-s]',p).forEach(function(x){var k=x.textContent.length;if(!g||n+k>220){g={els:[]};SP.list.push(g);n=0;}g.els.push(x);n+=k;});});SP.i=SP.j=0;if($('#ob'))SP.list.some(function(g,i){SP.i=i;return g.els[g.els.length-1].getBoundingClientRect().bottom>170;});SP.on=true;SP.started=false;if(window.BGM321)BGM321.prime();SP.told=false;SP.down=0;$('#spk').hidden=false;$('#spkt').textContent='準備朗讀…';
+function segs(root){var l=[];$$('.para',root).forEach(function(p){var g=null,n=0;$$('[data-s]',p).forEach(function(x){var k=x.textContent.length;if(!g||n+k>220){g={els:[]};l.push(g);n=0;}g.els.push(x);n+=k;});});return l;}
+function spk(on){var was=SP.eng;hush();clearNow();if(!on){SP.on=SP.started=false;SP.carry='';SP.eng='';if(was==='claude'&&CT)CT.stop().then(null,function(){});$('#spk').hidden=true;return;}
+ SP.list=segs(view);SP.i=SP.j=0;if($('#ob'))SP.list.some(function(g,i){SP.i=i;return g.els[g.els.length-1].getBoundingClientRect().bottom>170;});SP.on=true;SP.started=false;if(window.BGM321)BGM321.prime();SP.told=false;SP.down=0;$('#spk').hidden=false;$('#spkt').textContent='準備朗讀…';
  if(!IN_CLAUDE){if(!AU){AU=new Audio();AU.preload='auto';}AU.src=SILENT;var q=AU.play();if(q&&q.then)q.then(null,function(){});media();}go();}
-function finish(){spk(false);toast($('#ob')?'本章原文讀完了':'本章導讀讀完了');}
+/* 讀完一章自動接下一章：導讀接導讀，原文接原文 */
+function autoOn(){return S.set.auto!==0;}
+function nextOf(){var c=curCh(),x;if(c){x=CH[ORDER[ORDER.indexOf(c.id)+1]];return x?{h:x.b.id+'-'+x.n,c:x,t:chName(x)}:null;}if($('#ob')&&OR){x=secs(OR.b)[OR.k+1];return x?{h:OR.b+'o'+x.a,o:{b:OR.b,sec:x,p:x.a,e:x.a},t:x.t}:null;}return null;}
+/* 最後一段播放時，先備好下一章的文字和第一段聲音，換章才不會停頓 */
+function peek(){var n=autoOn()&&nextOf();if(!n)return;function f(h){var d=document.createElement('div');d.innerHTML=h.replace(/<img /g,'<i ');var l=segs(d);if(l[0])getAudio(l[0]).then(null,function(){});}if(n.c)f(gHtml(n.c));else loadO(n.o.b,n.o.sec.a,n.o.sec.z,function(){f(oTxt(n.o));},function(){});}
+function carryOn(){if(!SP.carry)return;SP.carry='';if(!SP.on)return;SP.list=segs(view);SP.i=SP.j=0;if(!IN_CLAUDE)media();go();}
+function finish(){var n=autoOn()&&nextOf();if(n){hush();clearNow();SP.list=[];SP.carry=n.h;BK=0;OSH='';$('#spkt').textContent='接著讀　'+n.t;try{history.replaceState(null,'','#'+n.h);}catch(e){location.hash=n.h;}render();if(n.c)carryOn();return;}
+ spk(false);toast($('#ob')?'本章原文讀完了':'本章導讀讀完了');}
 function go(){if(!SP.on)return;if(!SP.list[SP.i]){finish();return;}setPause(false);if(!IN_CLAUDE&&Date.now()>=SP.down)cloud();else if(IN_CLAUDE&&CT)viaClaude();else native();}
 /* 真人語音 */
 function segText(g){return g.els.map(function(e){return e.textContent;}).join('');}
@@ -126,7 +135,7 @@ function cloud(){hush();var tok=SP.tok,g=SP.list[SP.i];SP.eng='cloud';SP.j=0;mar
   AU.ontimeupdate=function(){if(tok!==SP.tok||!AU.duration)return;var x=AU.currentTime/AU.duration*sum,k=0;while(k<w.length-1&&x>w[k]){x-=w[k];k++;}if(k!==SP.j){SP.j=k;mark();}};
   AU.onended=function(){if(tok!==SP.tok)return;SP.i++;SP.j=0;go();};AU.onerror=fail;
   if(!SP.paused){var q=AU.play();if(q&&q.then)q.then(function(){if(tok===SP.tok)SP.started=true;},function(e){if(e&&e.name!=='AbortError')fail();});}
-  if(SP.list[SP.i+1])getAudio(SP.list[SP.i+1]).then(null,function(){});},fail);}
+  if(SP.list[SP.i+1])getAudio(SP.list[SP.i+1]).then(null,function(){});else peek();},fail);}
 /* Claude 頁面內 */
 function viaClaude(){hush();SP.eng='claude';SP.sw=true;var L=[],a,b,n=0,x;SP.nx=null;for(a=SP.i;a<SP.list.length&&!SP.nx;a++)for(b=a===SP.i?SP.j:0;b<SP.list[a].els.length;b++){x=prep(SP.list[a].els[b].textContent,'zh-TW');if(L.length&&(L.length>=90||n+x.length>1800)){SP.nx=[a,b];break;}n+=x.length;L.push({id:a+'-'+b,text:x,language:'zh-TW',gapBeforeMs:b||a===SP.i?0:350});}
  var tok=SP.tok;CT.speak(L,{rate:rateN()}).then(null,function(e){if(tok!==SP.tok||!SP.on||e.code==='stopped')return;if(e.code==='unavailable'||e.code==='upstream_error'){CT=null;native();}else if(e.code==='not_granted'){spk(false);toast('這個頁面的朗讀已被關閉，可在頁面的權限選單重新開啟');}else{spk(false);toast('現在無法朗讀，請稍後再按一次');}});setTimeout(function(){SP.sw=false;},0);}
@@ -136,8 +145,8 @@ function native(){hush();if(!syn||!window.SpeechSynthesisUtterance){spk(false);t
 function say(){var tok=SP.tok,g=SP.list[SP.i],el=g&&g.els[SP.j];if(!el){SP.i++;SP.j=0;go();return;}mark();
  var u=new SpeechSynthesisUtterance(prep(el.textContent,'zh-TW')),v=nvoice();u.lang='zh-TW';if(v)u.voice=v;u.rate=rateN();
  u.onstart=function(){if(tok===SP.tok)SP.started=true;};u.onend=function(){if(SP.on&&tok===SP.tok){SP.j++;say();}};u.onerror=function(ev){if(tok===SP.tok&&SP.on&&ev.error!=='canceled'&&ev.error!=='interrupted'){spk(false);toast('這台裝置目前無法朗讀，請檢查網路後再試');}};SP.u=u;setTimeout(function(){if(tok===SP.tok&&SP.on)syn.speak(u);},60);}
-function jump(d){if(!SP.on)return;SP.i=Math.max(0,SP.i+d);SP.j=0;go();}
-function pauseT(){if(!SP.on)return;var p=!SP.paused;if(SP.eng==='cloud'){setPause(p);if(p)AU.pause();else AU.play().then(null,function(){});}else if(SP.eng==='claude'){setPause(p);CT[p?'pause':'resume']().then(null,function(){});}else if(p){hush();setPause(true);}else{setPause(false);say();}}
+function jump(d){if(!SP.on||SP.carry)return;SP.i=Math.max(0,SP.i+d);SP.j=0;go();}
+function pauseT(){if(!SP.on||SP.carry)return;var p=!SP.paused;if(SP.eng==='cloud'){setPause(p);if(p)AU.pause();else AU.play().then(null,function(){});}else if(SP.eng==='claude'){setPause(p);CT[p?'pause':'resume']().then(null,function(){});}else if(p){hush();setPause(true);}else{setPause(false);say();}}
 function media(){var m=navigator.mediaSession;if(!m||!window.MediaMetadata)return;var c=curCh(),og=$('#ob')&&OR;m.metadata=new MediaMetadata({title:c?chName(c):og?og.sec.t:'朗讀',artist:c?'《'+c.b.t+'》導讀':og?'原書本文':'',album:'挹芬結果',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});
  [['play',pauseT],['pause',pauseT],['previoustrack',function(){jump(-1);}],['nexttrack',function(){jump(1);}]].forEach(function(x){try{m.setActionHandler(x[0],x[1]);}catch(e){}});}
 var TRY=0;function tryVox(){var v=vox(),n=++TRY,a=AU||(AU=new Audio());if(SP.on)spk(false);a.src=SILENT;var q=a.play();if(q&&q.then)q.then(null,function(){});toast('試聽中…');getAudio({els:[{textContent:'弟兄姊妹平安。凡事都能歸榮耀給神，願福音的果子常存。'}]}).then(function(u){if(n!==TRY)return;a.src=u;a.playbackRate=rateN();return a.play();}).then(null,function(){toast('真人語音暫時連不上，請檢查網路');});}
@@ -185,7 +194,7 @@ function vOrig(b,p,e){var s=secs(b),k=secOf(b,p),x=s[k],B=Q.books.filter(functio
  +'<div class="obar"><div class="read"><div class="seg"><button data-act="omode" data-v="txt" aria-pressed="'+!im+'">文字</button><button data-act="omode" data-v="img" aria-pressed="'+im+'">影像</button></div>'+(im?'':'<button class="btn line" data-act="speak">朗讀</button>')+'<label>第 <input type="number" inputmode="numeric" id="ogo" min="1" max="'+(OB[b].n-OB[b].o-1)+'" value="'+(p>0?p:'')+'" aria-label="原書頁碼"> 頁</label></div></div>'
  +'<article class="read orig" id="ob"><p>正在翻開原書…</p></article><nav class="pn read">'+lk(s[k-1],'上一章原文','')+lk(s[k+1],'下一章原文',' style="text-align:right"')+'</nav>';}
 function fillO(){var o=OR;unlocked($('#ob'),function(){if(OR===o)fillO2(o);});}
-function fillO2(o){loadO(o.b,o.sec.a,o.sec.z,function(){if(OR!==o||!$('#ob'))return;$('#ob').innerHTML=S.set.om==='img'?oImg(o):oTxt(o);imgs();toP(o.p);},function(){if(OR!==o||!$('#ob'))return;$('#ob').innerHTML='<p>原書內容沒有載入成功，請檢查網路。</p><button class="btn" data-act="oretry">再試一次</button>';});}
+function fillO2(o){loadO(o.b,o.sec.a,o.sec.z,function(){if(OR!==o||!$('#ob'))return;$('#ob').innerHTML=S.set.om==='img'?oImg(o):oTxt(o);imgs();toP(o.p);carryOn();},function(){if(OR!==o||!$('#ob'))return;if(SP.carry)spk(false);$('#ob').innerHTML='<p>原書內容沒有載入成功，請檢查網路。</p><button class="btn" data-act="oretry">再試一次</button>';});}
 function toP(p){var e=$('#op'+p),g=0;if(!e||p===OR.sec.a){window.scrollTo(0,0);return;}function f(){if(!$('.obar')||!e.parentNode)return;window.scrollTo(0,window.pageYOffset+e.getBoundingClientRect().top-$('.obar').offsetHeight-$('#top').offsetHeight-14);}f();setTimeout(f,80);}
 function oImg(o){var h='<p class="sm">點一下頁面可以放大，再點一下縮回。原書直排，由右往左讀。</p>',p;for(p=o.sec.a;p<=o.sec.z;p++)h+=OP[o.b][p]===-1?'<p class="blank" id="op'+p+'">'+pLab(p)+'（空白頁）</p>':fig(o.b,p);return h;}
 function oTxt(o){var h='',pa=null,figs='',pend=[],p,n=0,first=true;
@@ -266,7 +275,7 @@ function dl(){var name='挹芬結果-紀念卡.png';P.cert.toBlob(function(b){fu
  if(window.claude&&window.claude.use)window.claude.use('downloads').then(function(d){if(d)d.save({filename:name,data:b}).then(null,function(){toast('沒有下載，也可以長按圖片儲存');});else toast('請長按圖片儲存');});else plain();});}
 /* ---------- 說明、設定、搜尋 ---------- */
 function vHelp(){return '<div class="read"><section class="b"><h1>使用說明</h1>'+Q.help.map(function(h){return '<h2 style="margin:24px 0 8px">'+esc(h[0])+'</h2>'+h[1].map(function(p){return '<p>'+esc(p)+'</p>';}).join('');}).join('')+'</section></div>';}
-function settings(){var s=S.set;openDlg('<h2 style="margin-bottom:16px">顯示與朗讀</h2><div class="set"><div><b>字級</b>'+segB(s.fs||17,[[17,'標準'],[20,'大'],[23,'特大'],[27,'最大']],'fs')+'</div><div><b>背景</b>'+segB(s.theme||'',[['','跟隨手機'],['light','淺色'],['dark','深色']],'theme')+'</div><div><b>朗讀速度</b>'+segB(rateN(),[[.85,'慢'],[1,'標準'],[1.2,'快']],'rate')+'</div>'+(IN_CLAUDE?'':'<div><b>真人語音</b>'+segB(vox(),VOX,'vox')+'<small>選了就會試聽一句。第一次朗讀需要網路，聽過的段落會存在手機裡。</small></div>')+'<div><b>朗讀背景音樂</b><br><button class="btn line" data-act="bgm">選曲、音量與開關</button></div><a href="#help" data-act="close">使用說明與版權</a></div>');}
+function settings(){var s=S.set;openDlg('<h2 style="margin-bottom:16px">顯示與朗讀</h2><div class="set"><div><b>字級</b>'+segB(s.fs||17,[[17,'標準'],[20,'大'],[23,'特大'],[27,'最大']],'fs')+'</div><div><b>背景</b>'+segB(s.theme||'',[['','跟隨手機'],['light','淺色'],['dark','深色']],'theme')+'</div><div><b>朗讀速度</b>'+segB(rateN(),[[.85,'慢'],[1,'標準'],[1.2,'快']],'rate')+'</div>'+'<div><b>讀完一章</b>'+segB(autoOn()?1:0,[[1,'自動讀下一章'],[0,'停下來']],'auto')+'</div>'+(IN_CLAUDE?'':'<div><b>真人語音</b>'+segB(vox(),VOX,'vox')+'<small>選了就會試聽一句。第一次朗讀需要網路，聽過的段落會存在手機裡。</small></div>')+'<div><b>朗讀背景音樂</b><br><button class="btn line" data-act="bgm">選曲、音量與開關</button></div><a href="#help" data-act="close">使用說明與版權</a></div>');}
 function search(){openDlg('<h2 style="margin-bottom:12px">搜尋</h2><label class="sr" for="sq">搜尋全部內容</label><input type="search" id="sq" placeholder="例如：六合、內在之光、棣慕華"><button class="btn line" style="margin-top:10px" data-act="osearch">搜尋原書全文</button><div id="sr"></div>');setTimeout(function(){var e=$('#sq');if(e)e.focus();},60);}
 function doSearch(k){k=k.trim();var o='',n=0;if(!k)return '';ORDER.forEach(function(id){var c=CH[id],all=[c.t,c.lead].concat(c.g.map(function(g){return g[0]+'：'+g[1];}),(c.k||[]).map(function(x){return x[0]+'：'+x[1];}),(c.d||[]).map(function(x){return x[0]+'　'+x[1];}),c.b.t==='x'?[]:[]),hit=all.filter(function(t){return t.indexOf(k)>=0;})[0];if(hit&&n<40){n++;var i=hit.indexOf(k),a=Math.max(0,i-18);o+='<div class="note"><a data-act="close" href="#'+c.b.id+'-'+c.n+'">《'+esc(c.b.t)+'》'+esc(chName(c))+'</a><p>'+(a?'…':'')+esc(hit.slice(a,i))+'<mark>'+esc(k)+'</mark>'+esc(hit.slice(i+k.length,i+k.length+34))+'…</p></div>';}});
  Q.people.forEach(function(p){if((p.n+p.e+p.x).toLowerCase().indexOf(k.toLowerCase())>=0&&n<60){n++;o+='<div class="ppl">'+pBtn(p)+'</div>';}});return o||'<p style="margin-top:14px">找不到「'+esc(k)+'」。人名可以只打姓，或改用英文。</p>';}
@@ -274,7 +283,7 @@ function doSearch(k){k=k.trim();var o='',n=0;if(!k)return '';ORDER.forEach(funct
 var cur='';
 function render(){var h=(location.hash||'#home').slice(1),m=h.match(/^([qg])-(\d+)$/),mo=h.match(/^([qg])o(-?\d+)(?:-(\d+))?$/),tab='home',t='';
  if(mo&&(+mo[2]<-OB[mo[1]].o||+mo[2]>=OB[mo[1]].n-OB[mo[1]].o))mo=null;
- if(SP.on)spk(false);
+ if(SP.on&&SP.carry!==h)spk(false);
  if(m&&CH[m[1]+m[2]]){var c=CH[m[1]+m[2]];view.innerHTML=vCh(c);tab='q';t=chName(c);spy();}
  else if(mo){view.innerHTML=vOrig(mo[1],+mo[2],+mo[3]||+mo[2]);OR.show=OSH===h;tab='q';t=OR.sec.t+' 原文';fillO();}
  else if(h==='q'||h==='g'){var b=Q.books.filter(function(x){return x.id===h;})[0];view.innerHTML=vBook(b);tab='q';t=b.t;}
@@ -291,7 +300,7 @@ function render(){var h=(location.hash||'#home').slice(1),m=h.match(/^([qg])-(\d
  if(h!==cur){if(!mo||!/^[qg]o/.test(cur)||h.charAt(0)!==cur.charAt(0))window.scrollTo(0,0);if(YP[h]!=null&&/^[qg]o/.test(cur)){window.scrollTo(0,YP[h]);var yy=YP[h];setTimeout(function(){window.scrollTo(0,yy);},60);}delete YP[h];cur=h;}}
 var YP={},OSH='';
 var io;function spy(){if(io)io.disconnect();if(!window.IntersectionObserver)return;io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)$$('.steps button').forEach(function(b){b.className=b.getAttribute('data-to')===e.target.id?'on':'';});});},{rootMargin:'-30% 0px -62% 0px'});$$('article section').forEach(function(s){io.observe(s);});}
-window.addEventListener('hashchange',function(){if(location.hash!=='#practice')P.m='';render();});
+window.addEventListener('hashchange',function(){if(SP.on&&(location.hash||'#home').slice(1)===cur)return;if(location.hash!=='#practice')P.m='';render();});
 /* ---------- 事件 ---------- */
 function curCh(){var m=location.hash.match(/^#([qg])-(\d+)$/);return m?CH[m[1]+m[2]]:null;}
 function keepY(){var y=window.pageYOffset;render();window.scrollTo(0,y);}
@@ -306,6 +315,7 @@ var A={
  settings:settings,search:search,
  fs:function(e,el){S.set.fs=+el.getAttribute('data-v');save();applySet();settings();},
  theme:function(e,el){S.set.theme=el.getAttribute('data-v');S.set.themeWas=1;save();applySet();settings();},
+ auto:function(e,el){S.set.auto=+el.getAttribute('data-v');save();settings();},
  rate:function(e,el){S.set.rate=+el.getAttribute('data-v');save();if(AU)AU.defaultPlaybackRate=AU.playbackRate=rateN();if(CT&&CT.setRate)CT.setRate(rateN());settings();},
  ans:function(e,el){var f=el.closest('.q'),qid=f.getAttribute('data-q'),i=+el.getAttribute('data-i'),k=qid.split('-'),z=CH[k[0]].z[+k[1]];$$('.opt',f).forEach(function(b){b.disabled=true;var j=+b.getAttribute('data-i');if(j===0)b.className+=i===0?' ok':' ok shown';else if(j===i)b.className+=' no';});$('.x',f).innerHTML=expl(z,CH[k[0]].b.id);if(i===0)delete S.wrong[qid];else S.wrong[qid]=1;if(P.m&&$('#prac')){if(i===0)P.ok++;$('#nx').hidden=false;}else S.ans[qid]=i;save();},
  requiz:function(){var c=curCh();c.z.forEach(function(z,k){delete S.ans[c.id+'-'+k];});save();keepY();},
