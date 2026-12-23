@@ -344,5 +344,8 @@ function hl(p){var id=p.getAttribute('data-hl');if(S.hl[id])delete S.hl[id];else
 document.addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')return;var t=e.target;if(t.getAttribute&&t.getAttribute('data-hl')){e.preventDefault();hl(t);}else if(t.getAttribute&&t.getAttribute('data-act')==='pin'&&t.tagName!=='BUTTON'){e.preventDefault();A.pin(e,t);}});
 document.addEventListener('input',function(e){var t=e.target,n=t.getAttribute('data-note');if(n){S.notes[n]=t.value;save();}else if(t.id==='pq'){EX.pq=t.value;$('#ppl').innerHTML=pList();}else if(t.id==='sq')$('#sr').innerHTML=doSearch(t.value);else if(t.id==='nm'){S.set.name=t.value;save();}});
 render();
-if('serviceWorker' in navigator&&window.top===window.self&&/^https:/.test(location.protocol)&&/github\.io$|localhost/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(function(){});
+if('serviceWorker' in navigator&&window.top===window.self&&/^https:/.test(location.protocol)&&/github\.io$|localhost/.test(location.hostname)){var had=!!navigator.serviceWorker.controller,rl=false;
+ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){document.addEventListener('visibilitychange',function(){if(!document.hidden)r.update().catch(function(){});});}).catch(function(){});
+ /* 換新版：沒在朗讀、沒在打字才自動重新整理，否則下次開啟生效 */
+ navigator.serviceWorker.addEventListener('controllerchange',function(){if(!had||rl){had=true;return;}var a=document.activeElement;if(SP.on||dlg.open||P.m||(a&&/INPUT|TEXTAREA/.test(a.tagName)))return;rl=true;location.reload();});}
 })();
