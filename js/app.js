@@ -68,7 +68,7 @@ function nextCh(){var i,id;if(!S.last)return null;if(S.last&&CH[S.last]&&!S.done
 function nextLes(){return Q.books[4].ch.filter(function(c){return !S.done[c.id];})[0]||null;}
 function dayN(){var d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/86400000);}
 function vHome(){var C=Q.books[4],l=nextLes(),n=nextCh(),p=Q.people[dayN()*7%Q.people.length],k=doneN(C),vs=CH[ORDER[dayN()*5%ORDER.length]];if(n&&n.b.course)n=null;
- return '<div class="hero home"><img class="cover" src="cover.webp" width="1080" height="1080" alt="台灣貴格會《挹芬結果》封面：兩本書，旁邊有百合與葡萄"><div class="wrap"><h1><span class="nb">四本書，十二課，</span><span class="nb">認識貴格會</span></h1><p>三百多年的信仰和故事，整理成十二課。每課約十分鐘，學習跟隨耶穌，把信仰活在每天的日子裡。</p>'
+ return '<div class="hero home"><img class="cover" src="cover.webp" width="1080" height="1080" alt="台灣貴格會《挹芬結果》封面：四本書、打開的聖經，和一條通往十字架的十二課山路"><div class="wrap"><h1 class="sr"><span class="nb">四本書，十二課，</span><span class="nb">認識貴格會</span></h1><p>三百多年的信仰和故事，整理成十二課。每課約十分鐘，學習跟隨耶穌，把信仰活在每天的日子裡。</p>'
  +(l?'<div class="next"><div><small>'+(k?'十二課已完成 '+k+' 課，接著是':'從這裡開始')+'</small><h2>'+esc(chName(l))+'</h2><p>'+esc(l.one)+'</p></div><a class="btn" href="#c-'+l.n+'">'+(k?'繼續':'開始')+'</a></div>':'<div class="next"><div><h2>十二課都完成了</h2><p>邀請一位朋友，再一起走一遍；也可以到書房，慢慢讀四本書。</p></div><a class="btn" href="#lib">到書房</a></div>')+'<p class="hl"><a href="#about">三分鐘認識貴格會</a>'+(n?'<a href="#'+n.b.id+'-'+n.n+'">接著讀《'+esc(n.b.t)+'》'+esc(chName(n))+'</a>':'')+'</p></div>'+RIDGE+'</div>'
  +'<div class="wrap"><section class="b"><h2>十二課</h2><p>一座山，十二站。走完一站，就亮一盞。</p><div class="trail"><div class="tart">'+art(C,true)+'</div>'+lesList()+'</div></section>'
  +'<section class="b"><h2>書房</h2><p>想知道得更多，就到書裡找。每一課都會告訴你該讀哪一章。</p><ul class="shelf">'+SHOW.map(shelfRow).join('')+'</ul></section>'
@@ -134,7 +134,7 @@ function rateN(){var r=S.set.rate;return r===.85||r===1.2?r:1;}
 function vox(){var v=S.set.vox;return VOX.some(function(x){return x[0]===v;})?v:VOX[0][0];}
 /* 本 App 導讀裡、共用引擎照顧不到的詞，先在這裡處理 */
 var PRE=[[/差(?=耶穌|他的兒子|祂的兒子)/g,'拆'],[/種福音/g,'眾福音'],[/差傳/g,'拆船'],[/(^|[^誤落偏])差(?=會|聯會)/g,'$1拆'],[/([受奉出信苦被神])差(?!點|勁|別|異|距|不多)/g,'$1拆'],[/差(?=出去|到中國|來|下聖靈|了僕人|人出去|獨生|事(?!實))/g,'拆'],[/長江/g,'常江'],[/(堅定|平靜|誠懇|沉痛|次序|迫切)地(?=[說談讀把])/g,'$1的'],[/自養、自傳/g,'自養、自船'],[/站長/g,'站掌'],[/重開/g,'蟲開'],[/重劃/g,'蟲劃'],[/重逢/g,'蟲逢'],[/重申/g,'蟲申'],[/重印/g,'蟲印'],[/重返/g,'蟲返']];
-function prep(t,v){PRE.forEach(function(r){t=t.replace(r[0],r[1]);});try{return window.pron321Prep?window.pron321Prep(t,'tw',v):t;}catch(e){return t;}}
+function prep(t,v){t=t.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,'');PRE.forEach(function(r){t=t.replace(r[0],r[1]);});try{return window.pron321Prep?window.pron321Prep(t,'tw',v):t;}catch(e){return t;}}
 function clearNow(){$$('.now').forEach(function(x){x.className='';});}
 function mark(){var g=SP.list[SP.i];if(!g)return;var el=g.els[SP.j];clearNow();if(!el)return;el.className='now';var pg=$('#ogo');if(pg&&document.activeElement!==pg){var pn=0;$$('#ob [id^=op]').some(function(x){if(!el.contains(x)&&x.compareDocumentPosition(el)&2)return true;if(!el.contains(x)||x===el.firstChild||pn===0)pn=+x.id.slice(2);return false;});if(pn>0)pg.value=pn;}var r=el.getBoundingClientRect();if(r.top<120||r.bottom>innerHeight-150)window.scrollTo({top:window.pageYOffset+r.top-innerHeight*.35,behavior:'smooth'});
  $('#spkt').textContent=(SP.eng==='cloud'?'真人語音':'朗讀中')+'　第 '+(SP.i+1)+'／'+SP.list.length+' 段';}
@@ -208,7 +208,7 @@ function showE(m){var n=m.getAttribute('data-enc');m.removeAttribute('data-enc')
 function imgs(){if(!LOCK)return;if(!window.IntersectionObserver){$$('img[data-enc]').forEach(showE);return;}if(ioE)ioE.disconnect();ioE=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){ioE.unobserve(e.target);if(e.target.getAttribute('data-enc'))showE(e.target);}});},{rootMargin:'700px 0px'});$$('img[data-enc]').forEach(function(m){ioE.observe(m);});}
 /* ---------- 原書本文 ----------
    文字在 js/bk/（每 40 頁一檔，用到才載入），影像在 bk/（每 8 頁一張）。頁碼 p 是原書頁碼，前頁為負數。 */
-var OB={q:{o:14,n:423},g:{o:18,n:574},l:{o:28,n:441}},OP={q:{},g:{},l:{}},LD={};
+var OB={q:{o:14,n:423},g:{o:18,n:574},l:{o:28,n:441},t:{o:0,n:377}},OP={q:{},g:{},l:{},t:{}},LD={};
 window.QKB=function(b,d){for(var k in d)OP[b][k]=d[k];};
 function loadO(b,p1,p2,cb,er){var i,l=[],n,bad=false;for(i=Math.floor((p1+OB[b].o)/40);i<=Math.floor((p2+OB[b].o)/40);i++)l.push(b+('0'+i).slice(-2));n=l.length;
  function one(ok){if(!ok)bad=true;if(--n===0){if(bad)er();else cb();}}
@@ -220,7 +220,7 @@ function pLab(p){return p>0?'第 '+p+' 頁':'前頁 '+(p<0?-p:'');}
 /* 「61–64」「101–102、111–113」都變成可以點的原文連結 */
 function src(b,s){return String(s).split('、').map(function(r){var m=r.split('–');return '<a class="src" href="#'+b+'o'+m[0]+(m[1]?'-'+m[1]:'')+'">'+esc(r)+' 頁</a>';}).join(' ');}
 function srcs(l){return '<div class="srcl"><span>出處</span>'+l.map(function(x){var b=bkOf(x[0]);return '<span class="sb">《'+esc(b.t)+'》'+(b.noorig?'第 '+esc(x[1])+' 頁':src(x[0],x[1]))+'</span>';}).join('')+'</div>';}
-function srcLine(b,s){return b==='t'?'<div class="srcl"><span>《喬治福克斯在台灣》第 '+esc(s)+' 頁</span></div>':'<div class="srcl"><span>原書出處</span>'+src(b,s)+'</div>';}
+function srcLine(b,s){return '<div class="srcl"><span>原書出處</span>'+src(b,s)+'</div>';}
 function crop(b,p){var i=p+OB[b].o,k=Math.floor(i/8),q=i%8;return '<div class="cropw"><button class="crop" data-act="zoom" aria-label="原書'+pLab(p)+'影像，點一下放大"><img alt="" '+(LOCK?'data-enc="'+b+('0'+k).slice(-2)+'"':'loading="lazy" src="bk/'+b+('0'+k).slice(-2)+'.webp"')+' style="left:-'+(q%4)*100+'%;top:-'+(q>3?100:0)+'%"></button></div>';}
 function fig(b,p,x){return '<figure class="im"'+(x?'':' id="op'+p+'"')+'><figcaption>'+pLab(p)+'</figcaption>'+crop(b,p)+'</figure>';}
 var OR=null;
@@ -233,24 +233,25 @@ function vOrig(b,p,e){var s=secs(b),k=secOf(b,p),x=s[k],B=Q.books.filter(functio
 function fillO(){var o=OR;unlocked($('#ob'),function(){if(OR===o)fillO2(o);});}
 function fillO2(o){loadO(o.b,o.sec.a,o.sec.z,function(){if(OR!==o||!$('#ob'))return;$('#ob').innerHTML=S.set.om==='img'?oImg(o):oTxt(o);imgs();toP(o.p);paintM();carryOn();},function(){if(OR!==o||!$('#ob'))return;if(SP.carry)spk(false);$('#ob').innerHTML='<p>原書內容沒有載入成功，請檢查網路。</p><button class="btn" data-act="oretry">再試一次</button>';});}
 function toP(p){var e=$('#op'+p),g=0;if(!e||p===OR.sec.a){window.scrollTo(0,0);return;}function f(){if(!$('.obar')||!e.parentNode)return;window.scrollTo(0,window.pageYOffset+e.getBoundingClientRect().top-$('.obar').offsetHeight-$('#top').offsetHeight-14);}f();setTimeout(f,80);}
-function oImg(o){var h='<p class="sm">點一下頁面可以放大，再點一下縮回。'+(o.b==='l'?'':'原書直排，由右往左讀。')+'</p>',p;for(p=o.sec.a;p<=o.sec.z;p++)h+=OP[o.b][p]===-1?'<p class="blank" id="op'+p+'">'+pLab(p)+'（空白頁）</p>':fig(o.b,p);return h;}
-function oTxt(o){var h='',pa=null,figs='',pend=[],p,n=0,first=true;
+function oImg(o){var h='<p class="sm">點一下頁面可以放大，再點一下縮回。'+(o.b==='l'||o.b==='t'?'':'原書直排，由右往左讀。')+'</p>',p;for(p=o.sec.a;p<=o.sec.z;p++)h+=OP[o.b][p]===-1?'<p class="blank" id="op'+p+'">'+pLab(p)+'（空白頁）</p>':fig(o.b,p);return h;}
+function oTxt(o){var h='',pa=null,figs='',fn=[],p,n=0,first=true;
  function flush(){if(pa){var t='',mk={},on=false;pa.forEach(function(s){mk[t.length]=s[0];t+=s[1];if(o.show&&s[0]>=o.p&&s[0]<=o.e)on=true;});
   var pos=0,out='';oSent(t).forEach(function(s){var a='',i,cut=0;for(i=0;i<s.length;i++)if(mk[pos+i]!=null&&pa.mk[pos+i]){a+=esc(s.slice(cut,i))+pmk(mk[pos+i]);cut=i;}a+=esc(s.slice(cut));out+='<span data-s="'+n+'">'+a+'</span>';pos+=s.length;});
-  h+='<div class="para'+(on?' on':'')+'"><p>'+out+'</p></div>';n++;pa=null;}h+=figs;figs='';}
+  h+='<div class="para'+(on?' on':'')+'"><p>'+out+'</p></div>';n++;pa=null;}h+=figs;figs='';if(fn.length){h+='<details class="fnt"><summary>註 '+fn[0][0]+(fn.length>1?'–'+fn[fn.length-1][0]:'')+'</summary>'+fn.map(function(x){return '<p>'+x[0]+'　'+esc(x[1])+'</p>';}).join('')+'</details>';fn=[];}}
  function pmk(q){return '<button class="pno" id="op'+q+'" data-act="oimg" data-p="'+q+'" data-l="'+(q>0?q:'前'+(-q))+'" aria-label="原書'+pLab(q)+'，看原頁影像"></button>';}
  for(p=o.sec.a;p<=o.sec.z;p++){var d=OP[o.b][p];if(d===undefined||d===-1)continue;if(d===0){figs+=fig(o.b,p);continue;}
   d.forEach(function(x,i){var c=x.charAt(0);
    if(x==='!'){figs+=fig(o.b,p,1);return;}
+   if(c==='*'){var ft=x.slice(1).split('　');fn.push([ft.shift(),ft.join('　')]);return;}
    if(c==='#'){flush();h+='<h2 class="oh">'+(i===0?pmk(p):'')+esc(x.slice(1))+'</h2>';return;}
    var t=c==='+'?x.slice(1):x;if(c==='+'&&pa){if(i===0)pa.mk[pa.len]=1;pa.push([p,t]);pa.len+=t.length;}
    else{flush();pa=[[p,t]];pa.len=t.length;pa.mk={};if(i===0)pa.mk[0]=1;}});}
  flush();
- return (o.show?'<p class="srcn">'+(o.e>o.p?'第 '+o.p+'–'+o.e+' 頁':'第 '+o.p+' 頁')+'是這段導讀的出處，左邊有金線標示。</p>':'')+h+'<p class="sm oend">文字由原書掃描辨識，標點或少數字可能有出入。點內文中的頁碼，就能看那一頁的原書影像。</p>';}
+ return (o.show?'<p class="srcn">'+(o.e>o.p?'第 '+o.p+'–'+o.e+' 頁':'第 '+o.p+' 頁')+'是這段導讀的出處，左邊有金線標示。</p>':'')+h+'<p class="sm oend">'+(o.b==='t'?'文字取自作者提供的排版檔，書末表格與照片請看影像。':'文字由原書掃描辨識，標點或少數字可能有出入。')+'點內文中的頁碼，就能看那一頁的原書影像。</p>';}
 function oSent(t){return (t.match(/[^。！？；]*(?:[。！？；]+[」』）]*|$)/g)||[]).filter(Boolean);}
-function oSearch(){var k=($('#sq').value||'').trim(),r=$('#sr');if(!k){r.innerHTML='<p style="margin-top:14px">先輸入要找的字，再按「搜尋原書全文」。</p>';return;}if(LOCK&&!CK){unlocked(r,oSearch);return;}r.innerHTML='<p style="margin-top:14px">正在翻找三本原書…</p>';var left=HAS.length,bad=false;
+function oSearch(){var k=($('#sq').value||'').trim(),r=$('#sr');if(!k){r.innerHTML='<p style="margin-top:14px">先輸入要找的字，再按「搜尋原書全文」。</p>';return;}if(LOCK&&!CK){unlocked(r,oSearch);return;}r.innerHTML='<p style="margin-top:14px">正在翻找四本原書…</p>';var left=HAS.length,bad=false;
  function done(){if(--left)return;if(bad){r.innerHTML='<p style="margin-top:14px">原書內容沒有載入成功，請檢查網路後再試。</p>';return;}
-  var o='',n=0;HAS.forEach(function(B){var b=B.id,T=B.t;Object.keys(OP[b]).map(Number).sort(function(x,y){return x-y;}).forEach(function(p){var d=OP[b][p];if(!d||!d.join)return;var t=d.map(function(x){return x.replace(/^[#+!]/,'');}).join('　'),i=t.indexOf(k);if(i<0)return;n++;if(n>80)return;var a=Math.max(0,i-18);o+='<div class="note"><a data-act="close" href="#'+b+'o'+p+'">《'+esc(T)+'》原書'+pLab(p)+'</a><p>'+(a?'…':'')+esc(t.slice(a,i))+'<mark>'+esc(k)+'</mark>'+esc(t.slice(i+k.length,i+k.length+34))+'…</p></div>';});});
+  var o='',n=0;HAS.forEach(function(B){var b=B.id,T=B.t;Object.keys(OP[b]).map(Number).sort(function(x,y){return x-y;}).forEach(function(p){var d=OP[b][p];if(!d||!d.join)return;var t=d.map(function(x){return x.replace(/^[#+!*]/,'').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,'');}).join('　'),i=t.indexOf(k);if(i<0)return;n++;if(n>80)return;var a=Math.max(0,i-18);o+='<div class="note"><a data-act="close" href="#'+b+'o'+p+'">《'+esc(T)+'》原書'+pLab(p)+'</a><p>'+(a?'…':'')+esc(t.slice(a,i))+'<mark>'+esc(k)+'</mark>'+esc(t.slice(i+k.length,i+k.length+34))+'…</p></div>';});});
   r.innerHTML=n?'<p style="margin-top:14px">原書中有 '+n+' 頁提到「'+esc(k)+'」'+(n>80?'，先列出前 80 頁':'')+'。</p>'+o:'<p style="margin-top:14px">原書中找不到「'+esc(k)+'」。譯名可能不同，試試少打幾個字。</p>';}
  HAS.map(function(b){return b.id;}).forEach(function(b){loadO(b,-OB[b].o,OB[b].n-1-OB[b].o,done,function(){bad=true;done();});});}
 /* ---------- 探索 ---------- */
@@ -327,7 +328,7 @@ function doSearch(k){k=k.trim();var o='',n=0;if(!k)return '';ORDER.forEach(funct
  Q.people.forEach(function(p){if((p.n+p.e+p.x).toLowerCase().indexOf(k.toLowerCase())>=0&&n<60){n++;o+='<div class="ppl">'+pBtn(p)+'</div>';}});return o||'<p style="margin-top:14px">找不到「'+esc(k)+'」。人名可以只打姓，或改用英文。</p>';}
 /* ---------- 路由 ---------- */
 var cur='';
-function render(){var h=(location.hash||'#home').slice(1),m=h.match(/^([qgltc])-(\d+)$/),mo=h.match(/^([qgl])o(-?\d+)(?:-(\d+))?$/),tab='home',t='';
+function render(){var h=(location.hash||'#home').slice(1),m=h.match(/^([qgltc])-(\d+)$/),mo=h.match(/^([qglt])o(-?\d+)(?:-(\d+))?$/),tab='home',t='';
  if(mo&&(+mo[2]<-OB[mo[1]].o||+mo[2]>=OB[mo[1]].n-OB[mo[1]].o))mo=null;
  if(SP.on&&SP.carry!==h)spk(false);
  if(m&&CH[m[1]+m[2]]){var c=CH[m[1]+m[2]];view.innerHTML=vCh(c);tab=c.b.course?'c':'lib';t=chName(c);spy();}
@@ -348,7 +349,7 @@ function render(){var h=(location.hash||'#home').slice(1),m=h.match(/^([qgltc])-
  else {h='home';view.innerHTML=vHome();}
  $$('#tabs a').forEach(function(a){if(a.getAttribute('data-t')===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
  if(window.parent===window)document.title=(t?t+'｜':'')+'挹芬結果';
- if(h!==cur){if(!mo||!/^[qgl]o/.test(cur)||h.charAt(0)!==cur.charAt(0))window.scrollTo(0,0);if(YP[h]!=null&&/^[qgl]o/.test(cur)){window.scrollTo(0,YP[h]);var yy=YP[h];setTimeout(function(){window.scrollTo(0,yy);},60);}delete YP[h];cur=h;}if(h==='spirit'){spJump();if(DAY){DAY=0;setTimeout(function(){var y=$('#sp-day');if(y)window.scrollTo(0,window.pageYOffset+y.getBoundingClientRect().top-76);},60);}}if(!mo)paintM();}
+ if(h!==cur){if(!mo||!/^[qglt]o/.test(cur)||h.charAt(0)!==cur.charAt(0))window.scrollTo(0,0);if(YP[h]!=null&&/^[qglt]o/.test(cur)){window.scrollTo(0,YP[h]);var yy=YP[h];setTimeout(function(){window.scrollTo(0,yy);},60);}delete YP[h];cur=h;}if(h==='spirit'){spJump();if(DAY){DAY=0;setTimeout(function(){var y=$('#sp-day');if(y)window.scrollTo(0,window.pageYOffset+y.getBoundingClientRect().top-76);},60);}}if(!mo)paintM();}
 var DAY=0,YP={},OSH='',SPT=0;function spJump(){var e=SPT&&$('#sp-'+(SPT-1));SPT=0;if(e){var f=function(){window.scrollTo(0,window.pageYOffset+e.getBoundingClientRect().top-76);};f();setTimeout(f,80);}}
 var io;function spy(){if(io)io.disconnect();if(!window.IntersectionObserver)return;io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.target.id)$$('.steps button').forEach(function(b){b.className=b.getAttribute('data-to')===e.target.id?'on':'';});});},{rootMargin:'-30% 0px -62% 0px'});$$('article section').forEach(function(s){io.observe(s);});}
 window.addEventListener('hashchange',function(){if(SP.on&&(location.hash||'#home').slice(1)===cur)return;if(location.hash!=='#practice')P.m='';render();});
@@ -362,7 +363,7 @@ var A={
  spgrp:function(){G.p=Q.plans.length-1;},
  omode:function(e,el){var y=topP();S.set.om=el.getAttribute('data-v');save();if(SP.on)spk(false);OR.p=y;var sh=OR.show,a=OR.p,z=OR.e;view.innerHTML=vOrig(OR.b,y,z);OR.show=sh;fillO();},
  oimg:function(e,el){OR.p=+el.getAttribute('data-p');openDlg('<h2 style="margin-bottom:12px">原書'+pLab(OR.p)+'</h2>'+crop(OR.b,OR.p)+'<p class="sm">點一下可以放大。</p>');imgs();},
- zoom:function(e,el){var w=el.parentNode,b=w.className.indexOf('big')<0;w.className='cropw'+(b?' big':'');if(b)w.scrollLeft=/^#l/.test(location.hash)?0:w.scrollWidth;},
+ zoom:function(e,el){var w=el.parentNode,b=w.className.indexOf('big')<0;w.className='cropw'+(b?' big':'');if(b)w.scrollLeft=/^#[lt]/.test(location.hash)?0:w.scrollWidth;},
  oretry:function(){$('#ob').innerHTML='<p>正在翻開原書…</p>';fillO();},osearch:oSearch,
  oback:function(e){if(BKF){e.preventDefault();BKF=0;history.back();}},
  close:function(e,el){closeDlg();},
@@ -394,7 +395,7 @@ var A={
 var BKF=0;
 function topP(){var r=OR.p;$$('[id^=op]').some(function(x){if(x.getBoundingClientRect().top>innerHeight*.5)return true;r=+x.id.slice(2);return false;});return r;}
 document.addEventListener('change',function(e){if(e.target.id==='ogo'){var v=Math.round(+e.target.value),m=OB[OR.b].n-OB[OR.b].o-1;if(!v||v<1||v>m){toast('請輸入 1 到 '+m+' 之間的頁碼');return;}var to='#'+OR.b+'o'+v;if(location.hash===to)toP(v);else location.hash=to;}});
-document.addEventListener('click',function(e){var sa=e.target.closest&&e.target.closest('a[href*="o"]'),sm=sa&&sa.getAttribute('href').match(/^#([qgl]o-?\d+(-\d+)?)$/);if(sm){var fr=(location.hash||'#home').slice(1);if(!/^[qgl]o/.test(fr)){YP[fr]=window.pageYOffset;BKF=1;}else BKF=0;OSH=sa.className==='src'?sm[1]:'';}var el=e.target.closest?e.target.closest('[data-act]'):null;if(el){var f=A[el.getAttribute('data-act')];if(f)f(e,el);return;}var u=e.target.closest&&e.target.closest('#view .para [data-s]');if(u&&!String(window.getSelection?getSelection():''))tapM(u);});
+document.addEventListener('click',function(e){var sa=e.target.closest&&e.target.closest('a[href*="o"]'),sm=sa&&sa.getAttribute('href').match(/^#([qglt]o-?\d+(-\d+)?)$/);if(sm){var fr=(location.hash||'#home').slice(1);if(!/^[qglt]o/.test(fr)){YP[fr]=window.pageYOffset;BKF=1;}else BKF=0;OSH=sa.className==='src'?sm[1]:'';}var el=e.target.closest?e.target.closest('[data-act]'):null;if(el){var f=A[el.getAttribute('data-act')];if(f)f(e,el);return;}var u=e.target.closest&&e.target.closest('#view .para [data-s]');if(u&&!String(window.getSelection?getSelection():''))tapM(u);});
 document.addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')return;var t=e.target;if(t.hasAttribute&&t.hasAttribute('data-kb')){e.preventDefault();tapM($('[data-mk]',t)||$('[data-s]',t));}else if(t.getAttribute&&t.getAttribute('data-act')==='pin'&&t.tagName!=='BUTTON'){e.preventDefault();A.pin(e,t);}});
 document.addEventListener('input',function(e){var t=e.target,n=t.getAttribute('data-note');if(n){S.notes[n]=t.value;save();}else if(t.id==='mkn'){if(S.mk[MK]){S.mk[MK].n=t.value;save();}}else if(t.id==='pq'){EX.pq=t.value;$('#ppl').innerHTML=pList();}else if(t.id==='sq')$('#sr').innerHTML=doSearch(t.value);else if(t.id==='nm'){S.set.name=t.value;save();}});
 /* ---------- 畫線、領受、美圖 ----------
@@ -420,7 +421,7 @@ function mRef(e){var c=curCh(),b,x,n=0;if(c)return c.b.course?'貴格會十二�
 function mTxt(i,n){return MU.slice(i,i+n).map(function(u){return u.e.textContent;}).join('');}
 function tapM(e){var i=-1,j,m;for(j=0;j<MU.length;j++)if(MU[j].e===e){i=j;break;}if(i<0)return;
  if(MI[i]){sheet(MI[i]);return;}
- m={c:S.set.mc||'gold',sp:1,n:'',t:e.textContent,f:e.textContent,ref:mRef(e),h:(location.hash||'#').slice(1),ts:Date.now()};if(/^[qgl]o/.test(m.h)){j=m.ref.match(/(前頁|第) (\d+)/);if(j)m.h=OR.b+'o'+(j[1]==='第'?'':'-')+j[2];}
+ m={c:S.set.mc||'gold',sp:1,n:'',t:e.textContent,f:e.textContent,ref:mRef(e),h:(location.hash||'#').slice(1),ts:Date.now()};if(/^[qglt]o/.test(m.h)){j=m.ref.match(/(前頁|第) (\d+)/);if(j)m.h=OR.b+'o'+(j[1]==='第'?'':'-')+j[2];}
  S.mk[MU[i].k]=m;save();paintM();if(!S.set.mt){S.set.mt=1;save();toast('畫好了。再點一次這句，可以寫領受、做成美圖');}}
 function sheet(k){var m=S.mk[k];if(!m)return;MK=k;
  openDlg('<h2>畫線與領受</h2><blockquote class="mkq" id="mkq">'+esc(m.t)+'</blockquote><div class="mkr"><b>顏色</b><div class="mkc">'+MCOL.map(function(c){return '<button data-act="mkc" data-v="'+c[0]+'" aria-pressed="'+(c[0]===m.c)+'" aria-label="'+c[1]+'色"></button>';}).join('')+'</div></div><div class="mkr"><b>範圍</b><div class="seg"><button data-act="mksp" data-v="-1" aria-label="少一句">－</button><span id="mks" aria-live="polite">'+m.sp+' 句</span><button data-act="mksp" data-v="1" aria-label="多一句">＋</button><button data-act="mksp" data-v="p">整段</button></div></div><label class="f" for="mkn">寫領受</label><textarea id="mkn" placeholder="神藉著這句話對我說什麼？">'+esc(m.n)+'</textarea><div class="mkb"><button class="btn" data-act="mkok">儲存</button><button class="btn gold" data-act="mkcard">做成美圖</button><button class="btn line" data-act="mkrd">從這句朗讀</button><button class="btn line" data-act="mkcp">複製</button><button class="btn line" data-act="mksh">分享</button><button class="btn line del" data-act="mkdel">刪除畫線</button></div>');dlg.className='mks';}

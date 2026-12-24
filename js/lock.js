@@ -1,2 +1,2 @@
-window.YFVER="2.0.0";
-window.YFLOCK={"salt": "Lxp3zSaV0gIjwD1l8LYuZw==", "iv": "O/L6Dg/2X0i2w3sP", "it": 400000, "key": "zX0m3JY16RCLIKOaItfbRJuN211kmc5XmGeoj/nb0tgc9axlmqgkahtOXBBM3Vmj"};
+window.YFVER="2.1.0";
+window.YFLOCK={"salt": "p3qKw+r507LrZcWiNdtHgA==", "iv": "VdUSxDx8YQ7MTc9C", "it": 400000, "key": "sbVX4POdFGGdA0Qy71WVrXezj6zNxIJAgNiBzTJwNb8EwHJ011JkBNGLL0u56e2H"};

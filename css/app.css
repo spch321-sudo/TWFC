@@ -184,4 +184,6 @@ dialog.mks{position:fixed;inset:auto 0 0;margin:0 auto;width:100%;max-width:640p
 .tw6 ol{padding-left:1.4em;margin:14px 0}.tw6 li{margin:0 0 14px}.tw6 li::marker{font-weight:700;color:var(--link)}.tw6 b{display:block;font:700 1.15rem/1.5 var(--kai)}.tw6 small{display:block;color:var(--soft)}.tw6 a{display:inline-block;padding:6px 0}
 .abt .srcl{margin-top:6px}
 .hero .next p{color:#2b1700;margin:0}
-@media(max-width:760px){.cover{aspect-ratio:1080/960;object-fit:cover;object-position:top}.hero.home .wrap{padding-top:18px}.hero.home .wrap>p{margin-bottom:14px}.hero.home .next{padding:16px 20px;gap:12px}}
+@media(max-width:760px){.hero.home .wrap{padding-top:18px}.hero.home .wrap>p{margin-bottom:14px}.hero.home .next{padding:16px 20px;gap:12px}}
+.fnt{margin:-.3em 0 1.3em;color:var(--soft);font-size:.9rem}.fnt summary{display:inline-block;cursor:pointer;padding:9px 14px;border-radius:8px;background:var(--panel);color:var(--link)}.fnt p{margin:.7em 0 0;line-height:1.75;overflow-wrap:anywhere}.orig .para,.orig .oh{overflow-wrap:anywhere}
+.fnt p{text-align:start}
