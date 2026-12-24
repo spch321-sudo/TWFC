@@ -274,6 +274,8 @@ function oTxt(o){var h='',pa=null,figs='',fn=[],p,n=0,first=true;
    else{flush();pa=[[p,t]];pa.len=t.length;pa.mk={};if(i===0)pa.mk[0]=1;}});}
  flush();
  return (o.show?'<p class="srcn">'+(o.e>o.p?'第 '+o.p+'–'+o.e+' 頁':'第 '+o.p+' 頁')+'是這段導讀的出處，左邊有金線標示。</p>':'')+h+'<p class="sm oend">'+(o.b==='t'?'文字取自作者提供的排版檔，書末表格與照片請看影像。':'文字由原書掃描辨識，標點或少數字可能有出入。')+'點內文中的頁碼，就能看那一頁的原書影像。</p>';}
+/* 頁碼框跟著捲動 */
+var OGT=0;window.addEventListener('scroll',function(){if(OGT)return;OGT=setTimeout(function(){OGT=0;var g=$('#ogo');if(!g||document.activeElement===g||(SP.on&&!SP.paused))return;var n=0;$$('#ob [id^=op]').some(function(x){if(x.getBoundingClientRect().top>innerHeight*.35)return true;n=+x.id.slice(2);return false;});if(n>0)g.value=n;},150);},{passive:true});
 function oSent(t){return (t.match(/[^。！？；]*(?:[。！？；]+[」』）]*|$)/g)||[]).filter(Boolean);}
 function oSearch(){var k=($('#sq').value||'').trim(),r=$('#sr');if(!k){r.innerHTML='<p style="margin-top:14px">先輸入要找的字，再按「搜尋原書全文」。</p>';return;}if(LOCK&&!CK){unlocked(r,oSearch);return;}r.innerHTML='<p style="margin-top:14px">正在翻找四本原書…</p>';var left=HAS.length,bad=false;
  function done(){if(--left)return;if(bad){r.innerHTML='<p style="margin-top:14px">原書內容沒有載入成功，請檢查網路後再試。</p>';return;}
