@@ -134,14 +134,19 @@ function rateN(){var r=S.set.rate;return r===.85||r===1.2?r:1;}
 function vox(){var v=S.set.vox;return VOX.some(function(x){return x[0]===v;})?v:VOX[0][0];}
 /* 本 App 導讀裡、共用引擎照顧不到的詞，先在這裡處理 */
 var PRE=[[/差(?=耶穌|他的兒子|祂的兒子)/g,'拆'],[/種福音/g,'眾福音'],[/差傳/g,'拆船'],[/(^|[^誤落偏])差(?=會|聯會)/g,'$1拆'],[/([受奉出信苦被神])差(?!點|勁|別|異|距|不多)/g,'$1拆'],[/差(?=出去|到中國|來|下聖靈|了僕人|人出去|獨生|事(?!實))/g,'拆'],[/長江/g,'常江'],[/(堅定|平靜|誠懇|沉痛|次序|迫切)地(?=[說談讀把])/g,'$1的'],[/自養、自傳/g,'自養、自船'],[/站長/g,'站掌'],[/重開/g,'蟲開'],[/重劃/g,'蟲劃'],[/重逢/g,'蟲逢'],[/重申/g,'蟲申'],[/重印/g,'蟲印'],[/重返/g,'蟲返']];
-function prep(t,v){t=t.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,'');PRE.forEach(function(r){t=t.replace(r[0],r[1]);});try{return window.pron321Prep?window.pron321Prep(t,'tw',v):t;}catch(e){return t;}}
+/* 括號裡的英文、年代、出處和註解不朗讀；句首的（一）（1）是編號，保留 */
+function plain(t){var o=t,n=0;t=t.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,'').replace(/(^|[。；：，、！？」\s])\s*[（(]\s*([一二三四五六七八九十]{1,3}|\d{1,2})\s*[)）]/g,'$1\u0001$2\u0002');
+ do{o=t;t=t.replace(/[（(〔\[［][^（(〔\[［)）〕\]］]*[)）〕\]］]/g,'');}while(o!==t&&++n<6);
+ return t.replace(/[（(][A-Za-z .,&'’-]*$/,'').replace(/\u0001/g,'').replace(/\u0002/g,'，').replace(/[，、；：]+(?=[。，、；：！？])/g,'').replace(/^[，、；：。]+/,'');}
+function mute(t){return !/[\u3400-\u9fffA-Za-z0-9]/.test(plain(t));}
+function prep(t,v){t=plain(t);PRE.forEach(function(r){t=t.replace(r[0],r[1]);});try{return window.pron321Prep?window.pron321Prep(t,'tw',v):t;}catch(e){return t;}}
 function clearNow(){$$('.now').forEach(function(x){x.className='';});}
 function mark(){var g=SP.list[SP.i];if(!g)return;var el=g.els[SP.j];clearNow();if(!el)return;el.className='now';var pg=$('#ogo');if(pg&&document.activeElement!==pg){var pn=0;$$('#ob [id^=op]').some(function(x){if(!el.contains(x)&&x.compareDocumentPosition(el)&2)return true;if(!el.contains(x)||x===el.firstChild||pn===0)pn=+x.id.slice(2);return false;});if(pn>0)pg.value=pn;}var r=el.getBoundingClientRect();if(r.top<120||r.bottom>innerHeight-150)window.scrollTo({top:window.pageYOffset+r.top-innerHeight*.35,behavior:'smooth'});
  $('#spkt').textContent=(SP.eng==='cloud'?'真人語音':'朗讀中')+'　第 '+(SP.i+1)+'／'+SP.list.length+' 段';}
 function setPause(p){SP.paused=p;$('[data-act=sp-pause]').textContent=p?'▶ 繼續':'❚❚ 暫停';state();}
 function state(){var m=navigator.mediaSession;if(m)try{m.playbackState=!SP.on?'none':SP.paused?'paused':'playing';}catch(e){}if(window.BGM321&&BGM321.sync)BGM321.sync();}
 function hush(){SP.tok++;if(AU){AU.onended=AU.ontimeupdate=AU.onerror=null;AU.pause();}if(syn)syn.cancel();}
-function segs(root,at){var l=[];$$('.para',root).forEach(function(p){var g=null,n=0;$$('[data-s]',p).forEach(function(x){var k=x.textContent.length;if(!g||n+k>220||x===at){g={els:[]};l.push(g);n=0;}g.els.push(x);n+=k;});});return l;}
+function segs(root,at){var l=[];$$('.para',root).forEach(function(p){var g=null,n=0,dp=0;$$('[data-s]',p).forEach(function(x){var k=x.textContent.length;if(!g||(n+k>220&&(dp<1||n>600))||x===at){g={els:[]};l.push(g);n=0;dp=0;}g.els.push(x);n+=k;dp+=(x.textContent.match(/[（(]/g)||[]).length-(x.textContent.match(/[)）]/g)||[]).length;if(dp<0)dp=0;});});return l;}
 function spk(on,at){var was=SP.eng;hush();clearNow();if(!on){SP.on=SP.started=false;SP.carry='';SP.eng='';if(was==='claude'&&CT)CT.stop().then(null,function(){});$('#spk').hidden=true;state();return;}
  SP.list=segs(view,at);SP.i=SP.j=0;if(at)SP.list.some(function(g,i){SP.i=i;return g.els[0]===at;});else if($('#ob'))SP.list.some(function(g,i){SP.i=i;return g.els[g.els.length-1].getBoundingClientRect().bottom>170;});SP.on=true;SP.started=false;if(window.BGM321)BGM321.prime();SP.told=false;SP.down=0;$('#spk').hidden=false;$('#spkt').textContent='準備朗讀…';
  if(!IN_CLAUDE){aud();SP.paused=false;SP.held='';SP.tries=0;try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(e){}quiet();media();}go();}
@@ -153,7 +158,7 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)wake
 function autoOn(){return S.set.auto!==0;}
 function nextOf(){var c=curCh(),x;if(c){x=c.b.ch[c.n];if(!x&&!c.b.course){x=SHOW[SHOW.indexOf(c.b)+1];x=x&&x.ch[0];}return x?{h:x.b.id+'-'+x.n,c:x,t:chName(x)}:null;}if($('#ob')&&OR){x=secs(OR.b)[OR.k+1];return x?{h:OR.b+'o'+x.a,o:{b:OR.b,sec:x,p:x.a,e:x.a},t:x.t}:null;}return null;}
 /* 最後一段播放時，先備好下一章的文字和第一段聲音，換章才不會停頓 */
-function peek(){var n=autoOn()&&nextOf();if(!n||(SP.pre&&SP.pre.h===n.h&&PU[SP.pre.k]))return;function f(h){var d=document.createElement('div');d.innerHTML=h.replace(/<img /g,'<i ');var l=segs(d);if(l[0])getAudio(l[0]).then(function(u){for(var k in PU)if(PU[k]===u)SP.pre={h:n.h,k:k};},function(){});}if(n.c)f(gHtml(n.c));else loadO(n.o.b,n.o.sec.a,n.o.sec.z,function(){f(oTxt(n.o));},function(){});}
+function peek(){var n=autoOn()&&nextOf();if(!n||(SP.pre&&SP.pre.h===n.h&&PU[SP.pre.k]))return;function f(h){var d=document.createElement('div');d.innerHTML=h.replace(/<img /g,'<i ');var l=segs(d).filter(function(x){return !mute(segText(x));});if(l[0])getAudio(l[0]).then(function(u){for(var k in PU)if(PU[k]===u)SP.pre={h:n.h,k:k};},function(){});}if(n.c)f(gHtml(n.c));else loadO(n.o.b,n.o.sec.a,n.o.sec.z,function(){f(oTxt(n.o));},function(){});}
 function carryOn(){if(!SP.carry)return;SP.carry='';if(!SP.on)return;SP.list=segs(view);SP.i=SP.j=0;if(!IN_CLAUDE)media();go();}
 function finish(){var n=autoOn()&&nextOf();if(n){if(SP.eng==='cloud'){detach();var u=SP.pre&&SP.pre.h===n.h&&PU[SP.pre.k];if(u){SP.held=u;var q=playU(u);if(q&&q.then)q.then(null,function(){});}else quiet();}else hush();clearNow();SP.list=[];SP.carry=n.h;BKF=0;OSH='';$('#spkt').textContent='接著讀　'+n.t;try{history.replaceState(null,'','#'+n.h);}catch(e){location.hash=n.h;}render();if(n.c)carryOn();return;}
  spk(false);toast($('#ob')?'本章原文讀完了':$('.spx')?'這一頁讀完了':'本章導讀讀完了');}
@@ -179,8 +184,8 @@ function detach(){SP.tok++;SP.wait=0;if(AU)AU.onended=AU.ontimeupdate=AU.onerror
 var KEEP='';function keepUrl(){if(!KEEP){var n=8000,b=new DataView(new ArrayBuffer(44+n)),w=function(o,t){for(var i=0;i<4;i++)b.setUint8(o+i,t.charCodeAt(i));};w(0,'RIFF');b.setUint32(4,36+n,true);w(8,'WAVE');w(12,'fmt ');b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,1,true);b.setUint32(24,8000,true);b.setUint32(28,8000,true);b.setUint16(32,1,true);b.setUint16(34,8,true);w(36,'data');b.setUint32(40,n,true);for(var i=0;i<n;i++)b.setUint8(44+i,128);KEEP=URL.createObjectURL(new Blob([b.buffer],{type:'audio/wav'}));}return KEEP;}
 function quiet(){if(!AU||SP.paused)return;if(AU.src!==keepUrl()){AU.loop=true;AU.src=keepUrl();}var q=AU.play();if(q&&q.then)q.then(null,function(){});}
 function playU(u){AU.loop=false;AU.src=u;AU.defaultPlaybackRate=AU.playbackRate=rateN();AU.preservesPitch=true;return SP.paused?null:AU.play();}
-function cloud(){detach();var tok=SP.tok,g=SP.list[SP.i];SP.eng='cloud';SP.j=0;mark();if(!SP.started)$('#spkt').textContent='真人語音準備中…';
- var w=g.els.map(function(e){var t=e.textContent;return t.length+(t.match(/[，、：；]/g)||[]).length*.65+(t.match(/[。！？]/g)||[]).length*1.2;}),sum=w.reduce(function(a,b){return a+b;},0);
+function cloud(){detach();while(SP.list[SP.i]&&mute(segText(SP.list[SP.i])))SP.i++;if(!SP.list[SP.i]){finish();return;}var tok=SP.tok,g=SP.list[SP.i];SP.eng='cloud';SP.j=0;mark();if(!SP.started)$('#spkt').textContent='真人語音準備中…';
+ var w=g.els.map(function(e){var t=plain(e.textContent);return t.length+(t.match(/[，、：；]/g)||[]).length*.65+(t.match(/[。！？]/g)||[]).length*1.2;}),sum=w.reduce(function(a,b){return a+b;},0);
  function fail(){if(tok!==SP.tok||!SP.on)return;if(document.hidden&&(SP.tries=(SP.tries||0)+1)<40){quiet();SP.wait=1;setTimeout(function(){if(tok===SP.tok&&SP.on&&!SP.paused)cloud();},3000);return;}
   SP.down=Date.now()+20000;if(!SP.told){SP.told=true;toast('真人語音暫時連不上，先用手機內建語音，稍後自動切回');}native();}
  function next(){if(tok!==SP.tok)return;SP.i++;SP.j=0;go();}
@@ -194,12 +199,12 @@ function cloud(){detach();var tok=SP.tok,g=SP.list[SP.i];SP.eng='cloud';SP.j=0;m
  var u=readyU(g);if(u){start(u);return;}
  quiet();getAudio(g).then(start,fail);}
 /* Claude 頁面內 */
-function viaClaude(){hush();SP.eng='claude';SP.sw=true;var L=[],a,b,n=0,x;SP.nx=null;for(a=SP.i;a<SP.list.length&&!SP.nx;a++)for(b=a===SP.i?SP.j:0;b<SP.list[a].els.length;b++){x=prep(SP.list[a].els[b].textContent,'zh-TW');if(L.length&&(L.length>=90||n+x.length>1800)){SP.nx=[a,b];break;}n+=x.length;L.push({id:a+'-'+b,text:x,language:'zh-TW',gapBeforeMs:b||a===SP.i?0:350});}
+function viaClaude(){hush();SP.eng='claude';SP.sw=true;var L=[],a,b,n=0,x;SP.nx=null;for(a=SP.i;a<SP.list.length&&!SP.nx;a++)for(b=a===SP.i?SP.j:0;b<SP.list[a].els.length;b++){x=prep(SP.list[a].els[b].textContent,'zh-TW');if(!x.trim())continue;if(L.length&&(L.length>=90||n+x.length>1800)){SP.nx=[a,b];break;}n+=x.length;L.push({id:a+'-'+b,text:x,language:'zh-TW',gapBeforeMs:b||a===SP.i?0:350});}
  var tok=SP.tok;CT.speak(L,{rate:rateN()}).then(null,function(e){if(tok!==SP.tok||!SP.on||e.code==='stopped')return;if(e.code==='unavailable'||e.code==='upstream_error'){CT=null;native();}else if(e.code==='not_granted'){spk(false);toast('這個頁面的朗讀已被關閉，可在頁面的權限選單重新開啟');}else{spk(false);toast('現在無法朗讀，請稍後再按一次');}});setTimeout(function(){SP.sw=false;},0);}
 /* 手機內建 */
 function nvoice(){var v=syn.getVoices().filter(function(x){return /^zh/i.test(x.lang);}),t=v.filter(function(x){return /TW|Hant/i.test(x.lang);});return t[0]||v[0]||null;}
 function native(){hush();if(!syn||!window.SpeechSynthesisUtterance){spk(false);toast('目前無法朗讀，請檢查網路後再試');return;}SP.eng='native';say();}
-function say(){var tok=SP.tok,g=SP.list[SP.i],el=g&&g.els[SP.j];if(!el){SP.i++;SP.j=0;go();return;}mark();
+function say(){var tok=SP.tok,g=SP.list[SP.i],el=g&&g.els[SP.j];if(!el){SP.i++;SP.j=0;go();return;}if(mute(el.textContent)){SP.j++;say();return;}mark();
  var u=new SpeechSynthesisUtterance(prep(el.textContent,'zh-TW')),v=nvoice();u.lang='zh-TW';if(v)u.voice=v;u.rate=rateN();
  u.onstart=function(){if(tok===SP.tok)SP.started=true;};u.onend=function(){if(SP.on&&tok===SP.tok){SP.j++;say();}};u.onerror=function(ev){if(tok===SP.tok&&SP.on&&ev.error!=='canceled'&&ev.error!=='interrupted'){spk(false);toast('這台裝置目前無法朗讀，請檢查網路後再試');}};SP.u=u;setTimeout(function(){if(tok===SP.tok&&SP.on)syn.speak(u);},60);}
 function jump(d){if(!SP.on||SP.carry)return;SP.i=Math.max(0,SP.i+d);SP.j=0;go();}
