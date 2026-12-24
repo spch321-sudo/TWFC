@@ -166,6 +166,7 @@ function open(){
 }
 function close(){ if(panel){ panel.remove(); panel=null; } previewing=false; tick(true); }
 window.BGM321={
+  sync:function(){ tick(false); },
   /* 在按下朗讀的那一下先解鎖播放權限（iPhone 必須在手勢內），真正的音樂等語音出聲後才下載 */
   prime:function(){ if(!cfg.on||loadedKey) return; try{ mk(); priming=true; au.src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="; ensureGraph(true); var p=au.play(); if(p&&p.catch) p.catch(function(){}); }catch(e){} },
   open:open, close:close,
