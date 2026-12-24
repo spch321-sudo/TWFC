@@ -19,14 +19,19 @@ var SERIES=[
 ];
 /* 挹芬結果：Claude 預覽頁連不到外面的音檔，改放隨頁附上的幾首；GitHub 版用完整系列 */
 if(window.BGM_LOCAL){ BASE="audio/"; var LOC=[]; DATA.forEach(function(d){ d.forEach(function(t){ if(window.BGM_LOCAL.indexOf(t[0])>=0) LOC.push(t); }); }); SERIES=[{n:"朗讀背景音樂系列(一)精選",ns:"朗读背景音乐系列(一)精选",ne:"Reading Background Music, Selections",tr:LOC}]; }
-var KEY="cd_bgm1";
+/* 挹芬結果：用自己的紀錄，不和其他 App 共用，才會接著這裡上次停的那一首 */
+var KEY="yf_bgm1";try{if(!localStorage.getItem(KEY)&&localStorage.getItem("cd_bgm1"))localStorage.setItem(KEY,localStorage.getItem("cd_bgm1"));}catch(e){}
 var IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 var cfg={on:true,vol:0.26,mode:"seq",s:0,i:0,t:0};
 try{var sv=JSON.parse(localStorage.getItem(KEY)||"null"); if(sv){ for(var k in cfg){ if(sv[k]!==undefined) cfg[k]=sv[k]; } }}catch(e){}
 if(!(cfg.vol>=0&&cfg.vol<=1)) cfg.vol=0.26;
 if(!SERIES[cfg.s]||!SERIES[cfg.s].tr[cfg.i]){cfg.s=0;cfg.i=0;cfg.t=0;}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(cfg));}catch(e){}}
-var priming=false,au=null,ctx=null,gain=null,noCors=false,loadedKey="",previewing=false,lastSave=0,panel=null;
+var priming=false,au=null,ctx=null,gain=null,noCors=false,loadedKey="",previewing=false,seeked=false,lastSave=0,panel=null;
+/* 記住播到哪裡：解鎖用的無聲檔、還沒跳到上次位置以前，都不可以記，否則會把位置蓋成 0 */
+function keep(){ if(!au||priming||!seeked||loadedKey!==trackKey()||au.ended) return; var c=au.currentTime||0; if(c>0){ cfg.t=c; lastSave=Date.now(); save(); } }
+window.addEventListener("pagehide",keep);
+document.addEventListener("visibilitychange",function(){ if(document.hidden) keep(); });
 function curTrack(){return SERIES[cfg.s].tr[cfg.i];}
 function trackUrl(){return BASE+curTrack()[0];}
 function trackKey(){return cfg.s+":"+cfg.i;}
@@ -38,7 +43,7 @@ function mk(){
   au.addEventListener("ended",onEnded);
   /* xg1221：切到別的 App 時被系統中斷（非我們自己暫停）就自動接回 */
   au.addEventListener("pause",function(){ if(!document.hidden||au.ended) return; var t0=au.src; setTimeout(function(){ try{ if(au&&au.src===t0&&au.paused&&!au.ended&&((cfg.on&&reading())||previewing)){ if(ctx&&ctx.state!=="running") ctx.resume(); var p=au.play(); if(p&&p.catch) p.catch(function(){}); } }catch(e){} },400); });
-  au.addEventListener("timeupdate",function(){ if(Date.now()-lastSave>4000){ lastSave=Date.now(); cfg.t=au.currentTime||0; save(); } });
+  au.addEventListener("timeupdate",function(){ if(Date.now()-lastSave>2000) keep(); });
   au.addEventListener("error",function(){
     /* 跨網域載入失敗：改用一般方式播（此時 iPhone 沒有音量控制） */
     if(!priming&&!noCors&&!ctx){ noCors=true; var t=cfg.t; au=null; loadedKey=""; try{ ensureLoaded(); if(au){ au.currentTime=t; au.play().catch(function(){}); } }catch(e){} }
@@ -66,8 +71,10 @@ function ensureLoaded(){
   var k=trackKey();
   if(loadedKey!==k){
     priming=false; loadedKey=k; au.src=trackUrl();
-    var t=cfg.t||0;
-    if(t>1){ var once=function(){ au.removeEventListener("loadedmetadata",once); try{au.currentTime=Math.max(0,t-1);}catch(e){} }; au.addEventListener("loadedmetadata",once); }
+    var t=cfg.t||0; seeked=t<=1;
+    if(!seeked){ var a=au,n=0,go=function(){ if(au!==a||loadedKey!==k){ off(); return; } if(a.currentTime>=t-3||n++>8){ seeked=true; off(); return; } try{ a.currentTime=(a.duration&&t>a.duration-2)?0:Math.max(0,t-1); if(a.duration&&t>a.duration-2){ seeked=true; off(); } }catch(e){} },
+      ev=["loadedmetadata","canplay","seeked","playing","timeupdate"], off=function(){ ev.forEach(function(x){ a.removeEventListener(x,go); }); };
+      ev.forEach(function(x){ a.addEventListener(x,go); }); }
   }
   applyVol();
 }
@@ -82,7 +89,7 @@ function play(inGesture){
   refresh();
 }
 function pause(){
-  if(au&&!au.paused){ try{au.pause();}catch(e){} cfg.t=au.currentTime||0; save(); refresh(); }
+  if(au&&!au.paused){ keep(); try{au.pause();}catch(e){} refresh(); }
 }
 function next(step){
   var S=SERIES[cfg.s],n=cfg.i+step;
