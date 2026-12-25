@@ -70,7 +70,7 @@ function dayN(){var d=new Date();return Math.floor((d.getTime()-d.getTimezoneOff
 function vHome(){var C=Q.books[4],l=nextLes(),n=nextCh(),p=Q.people[dayN()*7%Q.people.length],k=doneN(C),vs=CH[ORDER[dayN()*5%ORDER.length]];if(n&&n.b.course)n=null;
  return '<div class="hero home"><img class="cover" src="cover.webp" width="1080" height="1080" alt="台灣貴格會《挹芬結果》封面：四本書、打開的聖經，和一條通往十字架的十二課山路"><div class="wrap"><h1 class="sr"><span class="nb">四本書，十二課，</span><span class="nb">認識貴格會</span></h1><p>三百多年的信仰和故事，整理成十二課。每課約十分鐘，學習跟隨耶穌，把信仰活在每天的日子裡。</p>'
  +(l?'<div class="next"><div><small>'+(k?'十二課已完成 '+k+' 課，接著是':'從這裡開始')+'</small><h2>'+esc(chName(l))+'</h2><p>'+esc(l.one)+'</p></div><a class="btn" href="#c-'+l.n+'">'+(k?'繼續':'開始')+'</a></div>':'<div class="next"><div><h2>十二課都完成了</h2><p>邀請一位朋友，再一起走一遍；也可以到書房，慢慢讀四本書。</p></div><a class="btn" href="#lib">到書房</a></div>')+'<p class="hl"><a href="#about">三分鐘認識貴格會</a>'+(n?'<a href="#'+n.b.id+'-'+n.n+'">接著讀《'+esc(n.b.t)+'》'+esc(chName(n))+'</a>':'')+'</p></div>'+RIDGE+'</div>'
- +'<div class="wrap"><section class="b"><h2>十二課</h2><p>一座山，十二站。走完一站，就亮一盞。</p><div class="trail"><div class="tart">'+art(C,true)+'</div>'+lesList()+'</div></section>'
+ +'<div class="wrap">'+mHome()+'<section class="b"><h2>十二課</h2><p>一座山，十二站。走完一站，就亮一盞。</p><div class="trail"><div class="tart">'+art(C,true)+'</div>'+lesList()+'</div></section>'
  +'<section class="b"><h2>書房</h2><p>想知道得更多，就到書裡找。每一課都會告訴你該讀哪一章。</p><ul class="shelf">'+SHOW.map(shelfRow).join('')+'</ul></section>'
  +'<section class="b sph"><h2>'+esc(Q.spirit.h)+'</h2><p>不只認識先輩的故事，也在今天的生活中活出基督，成為得勝的人。</p><ul>'+Q.spirit.items.map(function(x,i){return '<li><a href="#spirit" data-act="spgo" data-i="'+i+'"><b>'+esc(x.n)+'</b><span>'+esc(x.t)+'</span></a></li>';}).join('')+'</ul><div class="row"><a class="btn" href="#spirit">讀貴格會精神</a><a class="btn line" href="#spirit" data-act="spday">今天的操練</a></div></section>'
  +'<section class="b"><h2>一起學，換個方式學</h2><div class="doors">'+[['group','小組查考','每週進度、討論題和帶領提示，可以貼到群組'],['practice','練習','測驗、排時序、認人物、詞卡'],['time','大事年表','從宗教改革走到今天的台灣貴格會'],['map','地圖','英格蘭、長江下游、台灣，看福音的腳蹤'],['people','人物','認識 '+Q.people.length+' 位擺上一生的人']].map(function(x){return '<a href="#'+x[0]+'"><b>'+x[1]+'</b>'+x[2]+'</a>';}).join('')+'</div></section>'
@@ -94,10 +94,10 @@ function noteBox(id,label){return '<div class="fld"><label class="f" for="n-'+id
 function gHtml(c){var b=c.b;return c.g.map(function(g,k){return '<div class="para'+(g[3]?' story':'')+'"><h3>'+esc(g[0])+'</h3><p tabindex="0" data-kb>'+sents(g[1],k)+'</p>'+(b.course?srcs(g[2]):srcLine(b.id,g[2]))+'</div>';}).join('');}
 function vLes(c){S.last=c.id;save();var B=c.b.ch,pv=B[c.n-2],nx=B[c.n];
  return '<div class="chtop"><div class="read"><a href="#c">十二課　'+c.n+'／12</a><h1 style="margin-top:6px">'+esc(c.t)+'</h1><p class="lead one">'+esc(c.one)+'</p></div>'+RIDGE+'</div>'
- +'<nav class="steps" aria-label="本課內容"><div class="read">'+[['s1','讀一讀'],['s3','想一想'],['s4','做一做'],['s2','多知道一點']].map(function(s,k){return '<button data-act="go" data-to="'+s[0]+'"'+(k?'':' class="on"')+'>'+s[1]+'</button>';}).join('')+'</div></nav>'
+ +'<nav class="steps" aria-label="本課內容"><div class="read">'+[['s1','讀一讀'],['s3','想一想'],['s4','做一做']].map(function(s,k){return '<button data-act="go" data-to="'+s[0]+'"'+(k?'':' class="on"')+'>'+s[1]+'</button>';}).join('')+'<a href="#c-'+c.n+'m">記憶</a><a href="#c-'+c.n+'a">自評</a><button data-act="go" data-to="s2">多知道一點</button></div></nav>'
  +'<article class="read les"><section id="s1"><p class="ask">'+esc(c.ask)+'</p><div class="row" style="margin:16px 0 22px"><button class="btn line" data-act="speak">朗讀這一課</button><small>點一句就畫線，再點一次可寫領受、做美圖</small></div>'+gHtml(c)+'</section>'
  +'<section id="s3"><h2>想一想</h2>'+c.z.map(function(z,k){return qHtml(c.id+'-'+k);}).join('')+'<div class="row"><button class="btn line" data-act="requiz">清除作答，重做一次</button></div></section>'
- +'<section id="s4"><h2>做一做</h2><blockquote class="verse" style="margin-bottom:22px">'+esc(c.v[1])+'<cite>'+esc(c.v[0])+'（和合本）</cite>'+VB+'</blockquote><div class="do"><h3>這週一小步</h3><p>'+esc(c.act)+'</p></div>'+spBox(c)+noteBox(c.id+'-r','自己想：'+c.r[0])+noteBox(c.id+'-g','小組談：'+c.r[1])+'</section>'
+ +'<section id="s4"><h2>做一做</h2><blockquote class="verse" style="margin-bottom:22px">'+esc(c.v[1])+'<cite>'+esc(c.v[0])+'（和合本）</cite>'+VB+'</blockquote><div class="do"><h3>這週一小步</h3><p>'+esc(c.act)+'</p></div>'+spBox(c)+noteBox(c.id+'-r','自己想：'+c.r[0])+noteBox(c.id+'-g','小組談：'+c.r[1])+'</section>'+mTeaser(c)
  +'<div class="finish" id="fin">'+finHtml(c)+'</div>'
  +'<section id="s2"><h2>多知道一點</h2>'+c.k.map(function(k){return '<details class="term"><summary>'+esc(k[0])+'</summary><p>'+esc(k[1])+'</p></details>';}).join('')+relBox(c,'想讀得更深，到書房讀這幾章')+'</section>'
  +'<nav class="pn">'+(pv?'<a href="#c-'+pv.n+'"><small>上一課</small><br>'+esc(pv.t)+'</a>':'<span></span>')+(nx?'<a href="#c-'+nx.n+'" style="text-align:right"><small>下一課</small><br>'+esc(nx.t)+'</a>':'')+'</nav></article>';}
@@ -343,7 +343,7 @@ function vMe(){var C=Q.books[4],tot=BOOKN,dn=ORDER.filter(function(i){return S.d
  ORDER.forEach(function(id){var c=CH[id];['r','g'].forEach(function(x){var t=S.notes[id+'-'+x];if(t&&t.trim())notes.push([c,c.r[x==='r'?0:1],t]);});});
  return '<div class="wrap"><section class="b"><h1>我的學習</h1><div class="map" style="margin-top:16px"><div><p class="big" style="margin:0">十二課 '+cd+'／12</p><div class="bar" style="margin:10px 0"><i style="width:'+(cd/12*100)+'%"></i></div><p style="margin:0">四本書導讀 '+dn+'／'+tot+' 章</p><div class="bar" style="margin:10px 0"><i style="width:'+(dn/tot*100)+'%"></i></div><p>章末測驗答對 '+ok+'／'+an.length+' 題，筆記 '+notes.length+' 則，畫線 '+hs.length+' 處，領受 '+nn+' 則。</p></div><div><h3>完讀紀念卡</h3><p>'+(dn||cd?'填上名字，做一張目前進度的紀念卡，可以分享給小組。':'讀完第一課，就可以做紀念卡。')+'</p><div class="row"><label class="sr" for="nm">姓名</label><input type="text" id="nm" placeholder="你的名字" value="'+esc(S.set.name||'')+'" style="flex:1 1 160px;width:auto"><button class="btn gold" data-act="cert"'+(dn||cd?'':' disabled')+'>製作</button></div></div></div></section>'
  +'<section class="b"><h2>筆記</h2>'+(notes.length?notes.map(function(n){return '<div class="note"><a href="#'+n[0].b.id+'-'+n[0].n+'">'+esc(bT(n[0].b)+n[0].t)+'</a><br><small>'+esc(n[1])+'</small><p>'+esc(n[2])+'</p></div>';}).join('')+'<div class="row" style="margin-top:14px"><button class="btn line" data-act="cpnotes">複製全部筆記</button></div>':'<p>還沒有筆記。每一課、每一章都有兩個問題，寫下的內容會收在這裡。</p>')+'</section>'
- +'<section class="b"><h2>畫線與領受</h2>'+(hs.length?hs.map(mkRow).join('')+'<div class="row" style="margin-top:14px"><button class="btn line" data-act="mkall">複製全部畫線與領受</button></div>':'<p>還沒有畫線。讀導讀、原書或貴格會精神時，點一句就會畫線；再點一次可以換顏色、寫領受、做成美圖。</p>')+(window.GXS&&!IN_CLAUDE?'<p style="margin-top:14px"><a class="btn line" href="#works">我的錄音與影片作品</a></p>':'')+'</section>'
+ +meMem()+'<section class="b"><h2>畫線與領受</h2>'+(hs.length?hs.map(mkRow).join('')+'<div class="row" style="margin-top:14px"><button class="btn line" data-act="mkall">複製全部畫線與領受</button></div>':'<p>還沒有畫線。讀導讀、原書或貴格會精神時，點一句就會畫線；再點一次可以換顏色、寫領受、做成美圖。</p>')+(window.GXS&&!IN_CLAUDE?'<p style="margin-top:14px"><a class="btn line" href="#works">我的錄音與影片作品</a></p>':'')+'</section>'
  +'<section class="b"><h2>換手機、備份</h2><p>紀錄只存在這台裝置的瀏覽器裡。換裝置時，先複製備份碼，再到新裝置貼上還原。</p><div class="row" style="margin-bottom:12px"><button class="btn line" data-act="bk">複製備份碼</button></div><label class="f" for="rs">貼上備份碼還原</label><input type="text" id="rs" autocomplete="off"><div class="row" style="margin-top:10px"><button class="btn line" data-act="rs">還原</button><button class="btn line" data-act="wipe">清除所有紀錄</button></div></section></div>';}
 function cert(){var n=($('#nm').value||'').trim();S.set.name=n;save();var W=1200,H=800,cv=document.createElement('canvas');cv.width=W;cv.height=H;var x=cv.getContext('2d'),k='"LXGW WenKai TC","BiauKai","KaiTi",serif',tot=ORDER.filter(function(i){return S.done[i]&&!CH[i].b.course;}).length,d=new Date(),CB=[Q.books[4]].concat(SHOW);
  function go(){x.fillStyle='#3a2057';x.fillRect(0,0,W,H);x.fillStyle='#f5a81c';x.beginPath();x.moveTo(0,H);[[0,690],[150,650],[260,680],[420,610],[560,660],[700,630],[860,690],[1010,620],[1200,670],[1200,H]].forEach(function(p){x.lineTo(p[0],p[1]);});x.fill();x.fillStyle='#fff';x.beginPath();x.moveTo(0,H);[[0,704],[150,664],[260,694],[420,624],[560,674],[700,644],[860,704],[1010,634],[1200,684],[1200,H]].forEach(function(p){x.lineTo(p[0],p[1]);});x.fill();
@@ -361,10 +361,11 @@ function doSearch(k){k=k.trim();var o='',n=0;if(!k)return '';ORDER.forEach(funct
  Q.people.forEach(function(p){if((p.n+p.e+p.x).toLowerCase().indexOf(k.toLowerCase())>=0&&n<60){n++;o+='<div class="ppl">'+pBtn(p)+'</div>';}});return o||'<p style="margin-top:14px">找不到「'+esc(k)+'」。人名可以只打姓，或改用英文。</p>';}
 /* ---------- 路由 ---------- */
 var cur='';
-function render(){var h=(location.hash||'#home').slice(1),m=h.match(/^([qgltc])-(\d+)$/),mo=h.match(/^([qglt])o(-?\d+)(?:-(\d+))?$/),tab='home',t='';
+function render(){var h=(location.hash||'#home').slice(1),m=h.match(/^([qgltc])-(\d+)$/),mo=h.match(/^([qglt])o(-?\d+)(?:-(\d+))?$/),tab='home',t='',sub;
  if(mo&&(+mo[2]<-OB[mo[1]].o||+mo[2]>=OB[mo[1]].n-OB[mo[1]].o))mo=null;
  if(SP.on&&SP.carry!==h)spk(false);
  if(m&&CH[m[1]+m[2]]){var c=CH[m[1]+m[2]];view.innerHTML=vCh(c);tab=c.b.course?'c':'lib';t=chName(c);spy();}
+ else if(sub=subC()){view.innerHTML=/a$/.test(h)?vAs(sub):vMem(sub);tab='c';t=sub.t;recPaint();}
  else if(mo){view.innerHTML=vOrig(mo[1],+mo[2],+mo[3]||+mo[2]);OR.show=OSH===h;tab='lib';t=OR.sec.t+' 原文';fillO();}
  else if(h==='c'){view.innerHTML=vCourse();tab='c';t='十二課';}
  else if(h==='lib'){view.innerHTML=vLib();tab='lib';t='書房';}
@@ -423,8 +424,128 @@ var A={
  bk:function(){copy('YF1'+btoa(unescape(encodeURIComponent(JSON.stringify(S)))));},
  rs:function(){var v=$('#rs').value.trim();try{if(v.slice(0,3)!=='YF1')throw 0;var o=JSON.parse(decodeURIComponent(escape(atob(v.slice(3)))));if(typeof o!=='object'||!o)throw 0;S=fix(o);oldHl();save();applySet();render();toast('已還原');}catch(e){toast('備份碼不完整，請重新複製整段（開頭是 YF1）');}},
  wipe:function(){openDlg('<h2>清除所有紀錄？</h2><p style="margin:12px 0">進度、作答、筆記和畫線都會刪掉，無法復原。建議先複製備份碼。</p><button class="btn" data-act="wipe2" style="background:#a5243d">清除</button>');},
- wipe2:function(){var set=S.set;S={done:{},ans:{},wrong:{},notes:{},hl:{},mk:{},card:{},sp:{},last:'',set:set};save();closeDlg();render();toast('已清除');}
+ wipe2:function(){var set=S.set;recDb('readwrite',function(s){s.clear();}).then(null,function(){});REC.urls={};S={done:{},ans:{},wrong:{},notes:{},hl:{},mk:{},card:{},sp:{},last:'',set:set};save();closeDlg();render();toast('已清除');}
 };
+/* ---------- 記在心裡、自我評量（十二課） ----------
+   做法照腓立比書講義的試作版：每課一頁記憶練習、一頁自評；首頁「今日複習」隔 1、3、7、21、60 天回想。
+   資料只在這台裝置：S.mem（卡片）、S.as（自評），錄音在 IndexedDB。 */
+var MIV=[1,3,7,21,60],MMAX=12,MQ=[],MI2=0,MST={ok:0,all:0},MAG={},LS=Q.books[4].ch,RECMAX=180,ASMIN=20,REC={on:false,k:'',n:0,urls:{}},RL={see:'我的看見',rec:'我的領受',act:'我的行動'};
+function mR(){var r=S.mem||(S.mem={});r.cards=r.cards||{};r.ch=r.ch||{};r.streak=r.streak||{d:'',n:0};return r;}
+function mC(n){var r=mR();return r.ch[n]||(r.ch[n]={rec:'',when:'',act:'',on:false});}
+function p2(x){return ('0'+x).slice(-2);}
+function mDay(o){var d=new Date();d.setDate(d.getDate()+(o||0));return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());}
+function mDiff(a,b){function u(s){s=s.split('-');return Date.UTC(+s[0],s[1]-1,+s[2]);}return Math.round((u(a)-u(b))/864e5);}
+function when(d){return d<=1?'明天':d+' 天後';}
+function vsH(c){return esc(c.v[1])+'<span class="mref">'+esc(c.v[0])+'</span>';}
+function gap(w){return '<span class="mgap">'+new Array(Math.min(6,Math.max(2,w.length))+1).join('＿')+'</span>';}
+function czH(c,open){var t=esc(c.v[1]),i=c.v[0].lastIndexOf(' ');c.m.cz.forEach(function(w){t=t.replace(w,open?'<b class="mhit">'+w+'</b>':gap(w));});return t+'<span class="mref">'+esc(c.v[0].slice(0,i))+' '+(open?'<b class="mhit">'+esc(c.v[0].slice(i+1))+'</b>':'<span class="mgap">＿:＿</span>')+'</span>';}
+function kH(c,x){return '<b class="mkey">'+x[0]+'</b>　'+esc(x[1])+'<small>（'+esc(c.g[x[2]][0])+'）</small>';}
+function qv(c){return '「'+c.v[1].replace(/「/g,'『').replace(/」/g,'』')+'」';}
+function mIds(n){return ['v','r','k','w','q0','q1','q2'].map(function(x){return n+'.'+x;});}
+function mCard(id){var p=id.split('.'),c=LS[p[0]-1],k=p[1],L;if(!c)return null;L='第'+cn(c.n)+'課「'+c.t+'」';
+ if(k==='v')return {c:c,tag:'金句',q:L+'的金句怎麼說？連出處一起背出來。',hint:czH(c,false),a:'<p class="mverse">'+vsH(c)+'</p>'};
+ if(k==='r')return {c:c,tag:'出處',q:qv(c)+'這句話在聖經哪一卷、第幾章第幾節？',a:'<p class="mverse">'+esc(c.v[0])+'</p>'};
+ if(k==='k')return {c:c,tag:'三字訣',q:L+'的三個字是哪三個？各代表什麼？',a:c.m.k.map(function(x){return '<p>'+kH(c,x)+'</p>';}).join('')};
+ if(k==='w')return {c:c,tag:'經文回想',q:c.m.ask,a:'<p class="mverse">'+vsH(c)+'</p>'};
+ var z=c.z[+k.slice(1)];return z?{c:c,mc:1,tag:'回想題',q:z[0],o:z[1],a:'<p>'+esc(z[2])+'</p>'}:null;}
+function mDue(){var t=mDay(),c=mR().cards;return Object.keys(c).filter(function(i){return c[i].due<=t&&mCard(i);});}
+function mNext(){var c=mR().cards,d='';Object.keys(c).forEach(function(i){if(!d||c[i].due<d)d=c[i].due;});return d;}
+function mSk(){var s=mR().streak;return s.n&&s.d&&mDiff(mDay(),s.d)<=1?s.n:0;}
+function mGrade(id,g){var c=mR().cards[id];if(!c)return;c.n=(c.n||0)+1;if(g===2){c.due=mDay(MIV[Math.min(c.lv,4)]);c.lv=Math.min(c.lv+1,5);}else{if(!g)c.lv=0;c.due=mDay(1);}save();}
+function mBox(q,a){return '<div class="mq"><p><b>'+q+'</b></p><button class="btn line" data-act="mshow">想好了，看答案</button><div class="mans mtap" data-act="mhide" hidden>'+a+'</div></div>';}
+function subTop(c,sub,on){var s='c-'+c.n;return '<div class="chtop"><div class="read"><a href="#'+s+'">第'+cn(c.n)+'課　'+esc(c.t)+'</a><h1 style="margin-top:6px">'+sub+'</h1></div>'+RIDGE+'</div><nav class="steps"><div class="read"><a href="#'+s+'">課文</a><a href="#'+s+'m"'+(on==='m'?' class="on" aria-current="page"':'')+'>記憶</a><a href="#'+s+'a"'+(on==='a'?' class="on" aria-current="page"':'')+'>自評</a></div></nav>';}
+function vMem(c){var n=c.n,st=mC(n),m=c.m;
+ return subTop(c,'記在心裡','m')+'<article class="read mem"><p class="mlead">讀過容易忘。花三分鐘，把這一課存在心裡。</p>'
+ +'<section><h2>一句帶走</h2><p class="mverse mtap" data-act="mhide">'+vsH(c)+'</p><p class="sm">點一下，金句和出處一起遮住，試著背出來；再點一下恢復。</p><p>遮住幾個字和章節，先在心裡補上，再看答案：</p><p class="mverse mtap" id="mcz" data-act="mcz" data-o="0">'+czH(c,false)+'</p><div class="row"><button class="btn line" id="mczb" data-act="mcz">看答案</button><button class="btn line" data-act="msay">聽金句</button></div></section>'
+ +'<section><h2>三字訣</h2><p class="mkeys">'+m.k.map(function(x){return x[0];}).join('、')+'</p><p>先想每個字代表什麼，再點開。</p>'+m.k.map(function(x){return '<div class="mq"><button class="btn line" data-act="mshow">「'+x[0]+'」是什麼？</button><div class="mans mtap" data-act="mhide" hidden>'+kH(c,x)+'</div></div>';}).join('')+'</section>'
+ +'<section><h2>一幅畫面</h2><p class="mpic">'+esc(m.pic)+'</p><p class="sm">閉上眼睛，把這幅畫面在心裡看一遍。</p></section>'
+ +'<section><h2>闔上回想</h2><p>不翻課文，先說出來，再看答案。想不起來也沒關係。看過答案，點一下可以再遮住。</p>'+mBox('1　'+esc(m.ask),vsH(c))+mBox('2　用自己的話說：這一課最重要的一件事是什麼？',esc(c.one))+mBox('3　這一課要我這週做什麼？',esc(c.act))+'</section>'
+ +'<section><h2>對我說話</h2><label class="f" for="mrec">這一課，神對我說了什麼？寫一句就好。</label><textarea id="mrec" data-mf="rec" placeholder="這一課，我最大的領受是……">'+esc(st.rec)+'</textarea></section>'
+ +'<section><h2>今天就做</h2><p>講好時間和地方，就容易做到。</p><label class="f" for="mwhen">今天</label><input type="text" id="mwhen" data-mf="when" placeholder="例如：晚飯後、開會前" value="'+esc(st.when)+'"><label class="f" for="mact" style="margin-top:12px">的時候，我要</label><input type="text" id="mact" data-mf="act" placeholder="例如：向太太說一句感謝" value="'+esc(st.act)+'"></section>'
+ +'<section><h2>講給一個人</h2><p>把金句、三個字和你的領受，傳給一位朋友或你的小組。講過一次，自己記得最牢。</p><button class="btn line" data-act="mshare">分享這一課</button></section>'
+ +'<section class="mgo"><h2>隔幾天再想一次</h2><div id="mon">'+monH(n)+'</div><p class="sm" style="margin-top:12px">今晚睡前三十秒，把金句在心裡過一遍。</p></section>'
+ +'<div class="row" style="margin:6px 0 22px"><a class="btn" href="#c-'+n+'a">做這一課的自評</a><a class="btn line" href="#c-'+n+'">回到課文</a></div>'
+ +'<details class="term"><summary>為什麼這樣記得住？七個要訣</summary>'+Q.memTips.map(function(t){return '<p><b>'+t[0]+'</b><br>'+t[1]+'</p>';}).join('')+'<p>方法只是鬆土澆水，叫真理生根結果的是聖靈。「我將你的話藏在心裡，免得我得罪你。」（詩篇 119:11）</p></details></article>';}
+function monH(n){return mC(n).on?'<p>這一課已加入複習。到期的卡片會出現在首頁的「今日複習」。</p><a class="btn line" href="#home">回首頁</a>':'<p>加入以後，明天、第 3 天、第 7 天、第 21 天和兩個月後，各回想一次，每次約三分鐘。</p><button class="btn gold" data-act="mon">加入每日複習</button>';}
+function mShareT(c){var st=mC(c.n),t='【貴格會十二課　第'+cn(c.n)+'課　'+c.t+'】\n'+qv(c)+'（'+c.v[0]+'）\n三個字：'+c.m.k.map(function(x){return x[0]+'—'+x[1];}).join('；')+'\n';if(st.rec.trim())t+='我的領受：'+st.rec.trim()+'\n';if(st.when.trim()||st.act.trim())t+='今天就做：'+(st.when.trim()||'＿＿')+'的時候，我要'+(st.act.trim()||'＿＿')+'。\n';return t+location.href.split('#')[0]+'#c-'+c.n;}
+function send(t,ok){if(navigator.share&&!IN_CLAUDE){navigator.share({text:t}).then(ok||function(){},function(e){if(!e||e.name!=='AbortError'){copy(t);if(ok)ok();}});}else{copy(t);if(ok)ok();}}
+function mTeaser(c){return '<section class="mtease"><h2>先別走，記在心裡</h2><p class="mverse mtap" data-act="mhide">'+vsH(c)+'</p><p class="sm">點金句可以遮住，背背看。</p><p>這一課的三個字：<b class="mkey">'+c.m.k.map(function(x){return x[0];}).join('、')+'</b></p><div class="row"><a class="btn" href="#c-'+c.n+'m">做記憶練習</a><a class="btn line" href="#c-'+c.n+'a">做自評</a></div></section>';}
+function mHome(){var r=mR(),tot=Object.keys(r.cards).length,due=mDue().length,sk=mSk(),nx=mNext(),s=sk?'已連續 '+sk+' 天。':'';
+ if(!tot){if(!doneN(Q.books[4]))return '';var c=LS.filter(function(x){return S.done[x.id];}).pop();return '<section class="b mhome"><h2>今日複習</h2><p>讀過容易忘。做一次記憶練習，再加入複習，真理就一步步存在心裡。</p><a class="btn line" href="#c-'+c.n+'m">第'+cn(c.n)+'課的記憶練習</a></section>';}
+ return '<section class="b mhome"><h2>今日複習</h2>'+(due?'<p>今天有 '+Math.min(due,MMAX)+' 張卡片到期，約三分鐘。'+s+'</p><button class="btn" data-act="mopen">開始複習</button>':'<p style="margin:0">'+(r.streak.d===mDay()?'今天的複習做完了。':'今天沒有到期的卡片。')+s+(nx?'下一次：'+when(mDiff(nx,mDay()))+'。':'')+'</p>')+'</section>';}
+/* 複習畫面 */
+function mOpen(){var q=shuffle(mDue());if(!q.length){toast('今天沒有到期的卡片');return;}if(SP.on)spk(false);MQ=q.slice(0,MMAX);MI2=0;MST={ok:0,all:0};MAG={};var o=$('#mov');if(!o){o=document.createElement('div');o.id='mov';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','今日複習');document.body.appendChild(o);}document.documentElement.style.overflow='hidden';mDraw();o.tabIndex=-1;o.focus();}
+function mClose(){var o=$('#mov');if(o)o.parentNode.removeChild(o);document.documentElement.style.overflow='';render();}
+function mTop(t){return '<div class="mtop"><b>'+t+'</b><button class="btn line" data-act="mclose">關閉</button></div>';}
+function mDraw(){var o=$('#mov');if(!o)return;if(MI2>=MQ.length){mFin();return;}var c=mCard(MQ[MI2]),h=mTop('今日複習　'+(MI2+1)+'／'+MQ.length)+'<div class="read mem"><p class="sm" style="margin:18px 0 4px">第'+cn(c.c.n)+'課　'+c.tag+'</p><p class="mques">'+esc(c.q)+'</p>';
+ if(c.mc)h+=shuffle([0,1,2,3]).map(function(j){return '<button class="opt" data-act="mpick" data-i="'+j+'">'+esc(c.o[j])+'</button>';}).join('')+'<div id="mra"></div>';
+ else h+=(c.hint?'<p class="mverse">'+c.hint+'</p>':'')+'<p>先在心裡或開口回答，再看答案。</p><button class="btn mwide" data-act="mrev">看答案</button><div id="mra" hidden>'+c.a+'<p><b>你記得多少？</b></p><div class="mgr"><button class="btn line" data-act="mans" data-g="0">忘了</button><button class="btn line" data-act="mans" data-g="1">模糊</button><button class="btn" data-act="mans" data-g="2">記得</button></div></div>';
+ o.innerHTML=h+'</div>';o.scrollTop=0;}
+function mFin(){var r=mR(),t=mDay();if(r.streak.d!==t){r.streak.n=r.streak.d&&mDiff(t,r.streak.d)===1?r.streak.n+1:1;r.streak.d=t;save();}var nx=mNext(),l=mDue().length;$('#mov').innerHTML=mTop('今日複習')+'<div class="read mem"><p class="mques" style="margin-top:40px">今天的複習做完了</p><p>'+MST.all+' 張裡記得 '+MST.ok+' 張。'+(r.streak.n>1?'已連續 '+r.streak.n+' 天。':'')+(l?'還有 '+l+' 張到期，可以明天再做。':nx?'下一次：'+when(mDiff(nx,t))+'。':'')+'</p><p class="mverse" style="margin:26px 0">我將你的話藏在心裡，免得我得罪你。<span class="mref">詩篇 119:11</span></p><button class="btn mwide" data-act="mclose">完成</button></div>';}
+/* 自評：四題測驗、三段作業（可錄音）、分享 */
+function asR(){var r=S.as||(S.as={});r.meta=r.meta||{cls:'',name:S.set.name||''};r.ch=r.ch||{};return r;}
+function asT(n){var r=asR();return r.ch[n]||(r.ch[n]={ans:{},quiz:null,hw:{},rec:{},done:''});}
+function asQ(c){var o=[c.v[0]];[3,5,8,1,2].forEach(function(d){var v=LS[(c.n-1+d)%12].v[0];if(o.length<4&&o.indexOf(v)<0)o.push(v);});return c.m.s.concat([[qv(c)+'出自哪裡？',o,-1]]);}
+function asLen(t){return String(t||'').replace(/\s/g,'').length;}
+function dur(s){s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+':'+p2(s%60);}
+function asHint(c,k){return k==='see'?'讀完「'+c.t+'」，我看見什麼，是以前沒有注意到的？':k==='rec'?'這一課，神對我說了什麼？':'接下來七天，我要做哪一件事？可以參考：'+c.act;}
+function asOK(st,k){return asLen(st.hw[k])>=ASMIN||!!st.rec[k];}
+function asCnt(st,k){var n=asLen(st.hw[k]),r=st.rec[k];return r?'已錄音 '+dur(r.dur):n+'／'+ASMIN+' 字'+(n>=ASMIN?'，可以了':'');}
+function vAs(c){return subTop(c,'自我評量','a')+'<article class="read mem" id="as" data-n="'+c.n+'">'+asIn(c)+'</article>';}
+function asIn(c){var n=c.n,st=asT(n),m=asR().meta,q=asQ(c),dn=!!st.quiz,mc=mC(n),rd=dn&&st.done,nr=Object.keys(st.rec).length;
+ if(!st.done){if(!st.hw.rec&&mc.rec.trim())st.hw.rec=mc.rec.trim();if(!st.hw.act&&mc.act.trim())st.hw.act=(mc.when.trim()?mc.when.trim()+'的時候，':'')+'我要'+mc.act.trim();}
+ return '<p class="mlead">評量是一面鏡子，不是一把尺。焦點在耶穌，不在分數。紀錄只在你的手機裡，按「分享」才會送出。</p>'
+ +'<section><h2>測驗'+(dn?'　'+st.quiz.score+'／'+q.length:'')+'</h2><p>'+(dn?'綠色是正確答案。':'先不翻課文，四題都選好再交卷。')+'</p>'+q.map(function(z,i){return '<fieldset class="q"><legend>'+(i+1)+'　'+esc(z[0])+'</legend>'+shuffle([0,1,2,3],hash('as'+n+'-'+i)).map(function(j){var s=st.ans[i]===j,k='opt';if(dn){if(j===0)k+=s?' ok':' ok shown';else if(s)k+=' no';}else if(s)k+=' sel';return '<button class="'+k+'" data-act="aspick" data-q="'+i+'" data-i="'+j+'"'+(dn?' disabled':' aria-pressed="'+s+'"')+'>'+esc(z[1][j])+'</button>';}).join('')+(dn?'<p class="exp">'+(z[2]<0?esc(c.v[0])+'（和合本）':'請看課文「'+esc(c.g[z[2]][0])+'」。')+'</p>':'')+'</fieldset>';}).join('')+(dn?'<button class="btn line" data-act="asretry">重做測驗</button>':'<button class="btn" data-act="asquiz">交卷</button>')+'</section>'
+ +'<section><h2>看見、領受、行動</h2><p>重在真實，不在漂亮。每段寫滿 '+ASMIN+' 字，或用說的錄一段音，都可以。</p>'+['see','rec','act'].map(function(k){return '<div class="fld"><label class="f" for="as-'+k+'">'+RL[k]+'<small id="ac-'+k+'" style="font-weight:400">　'+asCnt(st,k)+'</small></label><p class="sm" style="margin:0 0 6px">'+esc(asHint(c,k))+'</p><textarea id="as-'+k+'" data-as="'+k+'"'+(st.done?' readonly':'')+'>'+esc(st.hw[k]||'')+'</textarea>'+recRow(n,st,k)+'</div>';}).join('')+(st.done?'<p>作業已完成（'+esc(st.done)+'）。</p><button class="btn line" data-act="asopen">修改作業</button>':'<button class="btn" data-act="ashw">完成作業</button>')+'</section>'
+ +'<section><h2>分享給小組</h2><p>可以傳給小組，或帶領你的人。會帶出測驗分數和三段作業，也請為彼此禱告。</p><div class="asm"><div><label class="f" for="as-cls">教會或小組</label><input type="text" id="as-cls" data-am="cls" value="'+esc(m.cls)+'"></div><div><label class="f" for="as-name">姓名</label><input type="text" id="as-name" data-am="name" value="'+esc(m.name)+'"></div></div><div class="row" style="margin-top:14px"><button class="btn" data-act="asshare"'+(rd?'':' disabled')+'>分享自評</button>'+(nr?'<button class="btn line" data-act="asrec"'+(rd?'':' disabled')+'>分享錄音（'+nr+' 段）</button>':'')+'</div>'+(rd?(nr?'<p class="sm" style="margin-top:8px">錄音要另外傳一次：先分享自評，再分享錄音。</p>':''):'<p class="sm" style="margin-top:8px">先交卷並完成作業，就可以分享。</p>')+'</section>'
+ +'<nav class="pn"><a href="#c-'+n+'m"><small>這一課</small><br>記在心裡</a>'+(LS[n]?'<a href="#c-'+(n+1)+'" style="text-align:right"><small>下一課</small><br>'+esc(LS[n].t)+'</a>':'')+'</nav>';}
+function asC(){return LS[$('#as').getAttribute('data-n')-1];}
+function asDraw(){var a=$('#as');if(!a)return;var y=window.pageYOffset;a.innerHTML=asIn(asC());recPaint();window.scrollTo(0,y);}
+function asRep(c){var st=asT(c.n),m=asR().meta,L=['【貴格會十二課　第'+cn(c.n)+'課　'+c.t+'｜自我評量】'];if(m.cls.trim()||m.name.trim())L.push([m.cls.trim(),m.name.trim()].filter(Boolean).join('　'));L.push('測驗：'+st.quiz.score+'／4','');['see','rec','act'].forEach(function(k){var t=(st.hw[k]||'').trim(),r=st.rec[k];L.push(RL[k]+'：\n'+t+(r?(t?'\n':'')+'（用錄音回答，'+dur(r.dur)+'；音檔另外傳）':''));});return L.join('\n');}
+/* 錄音 */
+function recDb(m,f){return new Promise(function(ok,no){try{var r=indexedDB.open('yf-assess-rec',1);r.onupgradeneeded=function(){r.result.createObjectStore('rec');};r.onerror=function(){no(r.error);};r.onsuccess=function(){var tx=r.result.transaction('rec',m),q=f(tx.objectStore('rec'));tx.oncomplete=function(){ok(q&&q.result);r.result.close();};tx.onerror=tx.onabort=function(){no(tx.error);r.result.close();};};}catch(e){no(e);}});}
+function recRow(n,st,k){var r=st.rec[k];if(REC.on&&REC.k===k&&REC.n===n)return '<div class="recb on"><i></i><b>錄音中</b><span id="rect">0:00</span><button class="btn" data-act="recstop">停止</button></div>';
+ if(r)return '<div class="recb"><audio controls preload="metadata" data-rs="'+n+'.'+k+'"></audio>'+(st.done?'':'<button class="btn line" data-act="rec" data-k="'+k+'">重錄</button><button class="btn line" data-act="recdel" data-k="'+k+'">刪除</button>')+'</div>';
+ return st.done?'':'<div class="recb"><button class="btn line" data-act="rec" data-k="'+k+'">用說的（錄音）</button><small>最長 3 分鐘</small></div>';}
+function recPaint(){$$('#as audio[data-rs]').forEach(function(a){var k=a.getAttribute('data-rs');if(REC.urls[k]){a.src=REC.urls[k];return;}recDb('readonly',function(s){return s.get(k);}).then(function(v){if(v&&v.blob){REC.urls[k]=URL.createObjectURL(v.blob);a.src=REC.urls[k];}else a.outerHTML='<small>這台裝置找不到音檔，請重錄。</small>';},function(){});});}
+function recMime(){var u=navigator.userAgent,ap=/iPad|iPhone|iPod/.test(u)||(/Safari/.test(u)&&!/Chrome|Chromium|Android|Edg/.test(u)),l=ap?['audio/mp4','audio/webm;codecs=opus','audio/webm']:['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'];return l.filter(function(m){try{return MediaRecorder.isTypeSupported(m);}catch(e){return false;}})[0]||'';}
+function recGo(k){if(REC.on||REC.w){toast('已經在錄音了');return;}if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){toast('這個瀏覽器不能錄音，請用 Safari 或 Chrome 開啟');return;}if(SP.on)spk(false);var n=asC().n;REC.w=1;
+ navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){REC.w=0;if(!$('#as')||asC().n!==n){s.getTracks().forEach(function(t){t.stop();});return;}var m=recMime(),mr;try{mr=m?new MediaRecorder(s,{mimeType:m}):new MediaRecorder(s);}catch(e){s.getTracks().forEach(function(t){t.stop();});toast('這支手機不能錄音');return;}
+  REC.on=true;REC.k=k;REC.n=n;REC.mr=mr;REC.s=s;REC.c=[];REC.t0=Date.now();mr.ondataavailable=function(e){if(e.data&&e.data.size)REC.c.push(e.data);};mr.onstop=recEnd;mr.start(1000);asDraw();
+  REC.t=setInterval(function(){var x=(Date.now()-REC.t0)/1000,e=$('#rect');if(e)e.textContent=dur(x)+'／'+dur(RECMAX);if(x>=RECMAX)recStop();},400);},function(){REC.w=0;toast('沒有麥克風權限，請到手機設定允許麥克風');});}
+function recStop(){if(REC.on&&REC.mr)try{if(REC.mr.state!=='inactive')REC.mr.stop();}catch(e){recEnd();}}
+function recEnd(){if(!REC.on)return;clearInterval(REC.t);var d=(Date.now()-REC.t0)/1000,k=REC.k,n=REC.n,ty=REC.mr.mimeType||'audio/mp4',b=new Blob(REC.c,{type:ty}),key=n+'.'+k;REC.on=false;REC.s.getTracks().forEach(function(t){t.stop();});REC.mr=null;REC.c=[];
+ if(d<1||!b.size){toast('錄音太短，請再錄一次');asDraw();return;}
+ recDb('readwrite',function(s){return s.put({blob:b,type:ty},key);}).then(function(){if(REC.urls[key])URL.revokeObjectURL(REC.urls[key]);delete REC.urls[key];asT(n).rec[k]={dur:Math.round(d),at:mDay(),type:ty};save();asDraw();toast('已錄好，可以聽一遍');},function(){toast('手機空間不足，錄音沒有存下來');asDraw();});}
+function recShare(){var c=asC(),st=asT(c.n),nm=asR().meta.name.trim(),ks=Object.keys(st.rec);Promise.all(ks.map(function(k){return recDb('readonly',function(s){return s.get(c.n+'.'+k);});})).then(function(vs){var fs=[];vs.forEach(function(v,i){if(!v||!v.blob)return;var e=/mp4|aac|m4a/.test(v.type)?'m4a':/ogg/.test(v.type)?'ogg':'webm';fs.push(new File([v.blob],('貴格會十二課第'+cn(c.n)+'課_'+RL[ks[i]]+(nm?'_'+nm:'')).replace(/[\\\/:*?"<>|\s]+/g,'')+'.'+e,{type:v.type.split(';')[0]}));});if(!fs.length){toast('找不到錄音，請重錄');return;}
+ function dn(){fs.forEach(function(f){var a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();document.body.removeChild(a);});toast('已下載錄音檔，請傳到小組');}
+ if(navigator.canShare&&navigator.canShare({files:fs}))navigator.share({files:fs}).then(function(){},function(e){if(!e||e.name!=='AbortError')dn();});else dn();},function(){toast('讀不到錄音，請重錄');});}
+function subC(){var m=location.hash.match(/^#c-(\d+)[ma]$/);return m?LS[m[1]-1]:null;}
+var MA={
+ mshow:function(e,el){el.nextElementSibling.hidden=false;el.hidden=true;},
+ mhide:function(e,el){el.classList.toggle('hid');},
+ mcz:function(){var c=subC(),x=$('#mcz'),b=$('#mczb');if(x.getAttribute('data-o')==='1'){x.setAttribute('data-o','2');x.classList.add('hid');b.textContent='看答案';}else{x.setAttribute('data-o','1');x.classList.remove('hid');x.innerHTML=czH(c,true);b.textContent='再全部遮起來';}},
+ msay:function(){var c=subC();say1(c.v[1]+'。'+c.v[0]);},
+ mshare:function(){send(mShareT(subC()));},
+ mon:function(){var n=subC().n,r=mR();mC(n).on=true;mIds(n).forEach(function(i){if(!r.cards[i])r.cards[i]={lv:0,due:mDay(1),n:0};});save();$('#mon').innerHTML=monH(n);toast('已加入複習，明天開始');},
+ mopen:mOpen,mclose:mClose,mrev:function(e,el){$('#mra').hidden=false;el.hidden=true;},
+ mpick:function(e,el){var j=+el.getAttribute('data-i'),c=mCard(MQ[MI2]);$$('#mov .opt').forEach(function(b){var k=+b.getAttribute('data-i');b.disabled=true;if(!k)b.className+=j?' ok shown':' ok';else if(k===j)b.className+=' no';});$('#mra').innerHTML=c.a+'<button class="btn mwide" data-act="mans" data-g="'+(j?0:2)+'">下一張</button>';},
+ mans:function(e,el){var g=+el.getAttribute('data-g'),id=MQ[MI2];if(!MAG[id]){MAG[id]=1;mGrade(id,g);MST.all++;if(g===2)MST.ok++;if(!g)MQ.push(id);}MI2++;mDraw();},
+ aspick:function(e,el){var st=asT(asC().n);st.ans[el.getAttribute('data-q')]=+el.getAttribute('data-i');save();$$('.opt',el.parentNode).forEach(function(b){var s=b===el;b.className='opt'+(s?' sel':'');b.setAttribute('aria-pressed',s);});},
+ asquiz:function(){var st=asT(asC().n),i,s=0;for(i=0;i<4;i++){if(st.ans[i]==null){toast('還有題目沒有作答');return;}if(st.ans[i]===0)s++;}st.quiz={score:s,at:mDay()};save();asDraw();toast('已交卷：'+s+'／4');},
+ asretry:function(){var st=asT(asC().n);st.ans={};st.quiz=null;save();asDraw();$('#as section').scrollIntoView();},
+ ashw:function(){var st=asT(asC().n);if(REC.on){toast('請先按「停止」結束錄音');return;}if(['see','rec','act'].some(function(k){return !asOK(st,k);})){toast('每段請寫滿 '+ASMIN+' 字，或錄一段音。草稿已經存好');return;}st.done=mDay();save();asDraw();toast('作業已完成，感謝主');},
+ asopen:function(){asT(asC().n).done='';save();asDraw();},
+ asshare:function(){send(asRep(asC()));},asrec:recShare,
+ rec:function(e,el){recGo(el.getAttribute('data-k'));},recstop:recStop,
+ recdel:function(e,el){if(!el.__s){el.__s=1;el.textContent='再按一次刪除';setTimeout(function(){el.__s=0;el.textContent='刪除';},3000);return;}var n=asC().n,k=el.getAttribute('data-k'),key=n+'.'+k;recDb('readwrite',function(s){s['delete'](key);}).then(null,function(){});delete asT(n).rec[k];if(REC.urls[key])URL.revokeObjectURL(REC.urls[key]);delete REC.urls[key];save();asDraw();}
+};
+document.addEventListener('input',function(e){var t=e.target,k;if((k=t.getAttribute('data-mf'))){mC(subC().n)[k]=t.value;save();}else if((k=t.getAttribute('data-as'))){var st=asT(asC().n);st.hw[k]=t.value;save();$('#ac-'+k).textContent='　'+asCnt(st,k);}else if((k=t.getAttribute('data-am'))){asR().meta[k]=t.value;save();}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('#mov'))mClose();});
+function say1(t){var n=++TRY,a=aud();if(SP.on)spk(false);function nat(){if(n!==TRY||!syn)return;try{syn.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='zh-TW';u.rate=rateN();syn.speak(u);}catch(e){}}if(IN_CLAUDE){nat();return;}a.loop=false;a.src=SILENT;var q=a.play();if(q&&q.then)q.then(null,function(){});getAudio({els:[{textContent:t}]}).then(function(u){if(n!==TRY||SP.on)return;a.loop=false;a.src=u;a.playbackRate=rateN();return a.play();}).then(null,nat);}
+function meMem(){var r=S.mem&&S.mem.ch||{},q=S.as&&S.as.ch||{},l=LS.map(function(c){var m=r[c.n]||{},a=q[c.n]||{},x=[];if(m.on)x.push('已加入複習');if(a.quiz)x.push('自評 '+a.quiz.score+'／4');if(a.done)x.push('作業完成');return x.length||m.rec?'<div class="note"><a href="#c-'+c.n+(m.on||m.rec?'m':'a')+'">'+esc(chName(c))+'</a><br><small>'+(x.join('，')||'寫了領受')+'</small>'+(m.rec?'<p>'+esc(m.rec)+'</p>':'')+'</div>':'';}).join('');return '<section class="b"><h2>記憶與自評</h2>'+(l||'<p>還沒有紀錄。每一課都有「記憶」和「自評」，做過的會收在這裡。</p>')+'</section>';}
+window.addEventListener('hashchange',function(){var o=$('#mov');if(o){o.parentNode.removeChild(o);document.documentElement.style.overflow='';}if(REC.on&&location.hash!=='#c-'+REC.n+'a')recStop();});
+Object.keys(MA).forEach(function(k){A[k]=MA[k];});
 var BKF=0;
 function topP(){var r=OR.p;$$('[id^=op]').some(function(x){if(x.getBoundingClientRect().top>innerHeight*.5)return true;r=+x.id.slice(2);return false;});return r;}
 document.addEventListener('change',function(e){if(e.target.id==='ogo'){var v=Math.round(+e.target.value),m=OB[OR.b].n-OB[OR.b].o-1;if(!v||v<1||v>m){toast('請輸入 1 到 '+m+' 之間的頁碼');return;}var to='#'+OR.b+'o'+v;if(location.hash===to)toP(v);else location.hash=to;}});
@@ -483,7 +604,7 @@ render();
 /* ---------- 自動更新 ----------
    開啟、回到畫面、每 30 分鐘各查一次。空閒就自動換新並回到原位；朗讀、測驗、打字或開著視窗時先提示，忙完再換。 */
 var UP={reg:null,ready:false,man:false},SWOK='serviceWorker' in navigator&&window.top===window.self&&/github\.io$|localhost/.test(location.hostname);
-function upBusy(){var a=document.activeElement;return SP.on||!!P.m||dlg.open||!!(window.GXS&&(GXS.isOpen()||GXS.recording()))||!!$('#bgm-card')&&$('#bgm-card').offsetHeight>0||!!(a&&/INPUT|TEXTAREA/.test(a.tagName));}
+function upBusy(){var a=document.activeElement;return SP.on||REC.on||!!$('#mov')||!!P.m||dlg.open||!!(window.GXS&&(GXS.isOpen()||GXS.recording()))||!!$('#bgm-card')&&$('#bgm-card').offsetHeight>0||!!(a&&/INPUT|TEXTAREA/.test(a.tagName));}
 function upGo(){try{sessionStorage.setItem(KEY+'-pos',JSON.stringify({h:location.hash,y:window.pageYOffset}));}catch(e){}UP.ready=false;location.reload();}
 function upTry(){if(!UP.ready)return;if(!upBusy()){upGo();return;}var b=$('#upbar');if(!b){b=document.createElement('div');b.id='upbar';b.setAttribute('role','status');b.innerHTML='<span>有新版本，忙完會自動更新</span><button data-act="upnow">現在更新</button>';document.body.appendChild(b);}setTimeout(upTry,4000);}
 function upCheck(){if(UP.reg&&navigator.onLine!==false)UP.reg.update().then(null,function(){});}
